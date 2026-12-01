@@ -216,19 +216,20 @@ final class TransferManager {
         items[index].status = .running
         running.insert(id)
 
+        let backend = item.backend
         let manager = self
-        tasks[id] = Task { [weak self, manager] in
+        tasks[id] = Task { [weak self] in
             do {
                 switch item.direction {
                 case .upload:
                     guard let source = item.sourceURL else {
                         throw S3Error.validation("The source file is missing.")
                     }
-                    try await item.backend.upload(
+                    try await backend.upload(
                         fileURL: source,
                         key: item.key
                     ) { sent, total in
-                        Task { @MainActor [weak manager] in
+                        Task { @MainActor [weak manager = manager] in
                             manager?.updateProgress(id: id, transferred: sent, total: total)
                         }
                     }
@@ -236,11 +237,11 @@ final class TransferManager {
                     guard let destination = item.destinationURL else {
                         throw S3Error.validation("The download destination is missing.")
                     }
-                    try await item.backend.download(
+                    try await backend.download(
                         key: item.key,
                         to: destination
                     ) { received, total in
-                        Task { @MainActor [weak manager] in
+                        Task { @MainActor [weak manager = manager] in
                             manager?.updateProgress(id: id, transferred: received, total: total)
                         }
                     }

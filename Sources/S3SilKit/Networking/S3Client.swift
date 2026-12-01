@@ -126,7 +126,6 @@ public actor S3Client {
                 .trimmingCharacters(in: CharacterSet(charactersIn: "\"")),
             lastModified: lastModified,
             storageClass: result.response.value(forHTTPHeaderField: "x-amz-storage-class"),
-            contentType: result.response.value(forHTTPHeaderField: "Content-Type"),
             statusCode: result.statusCode
         )
     }

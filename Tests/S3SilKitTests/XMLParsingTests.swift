@@ -349,3 +349,9 @@ func parserEmpty() {
     let entries = RemoteListingParser.parse(listing: "")
     #expect(entries.isEmpty)
 }
+
+@Test("A short Unix listing line is rejected instead of crashing")
+func shortUnixLine() {
+    // Seven fields: no name column. This used to index parts[7] out of bounds.
+    #expect(RemoteListingParser.parseUnixLine("-rw-r--r-- 1 u g 100 Jan 1") == nil)
+}

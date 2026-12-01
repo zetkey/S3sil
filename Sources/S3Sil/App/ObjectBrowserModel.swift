@@ -23,6 +23,9 @@ final class ObjectBrowserModel {
     var hasMore = false
 
     private var generation = 0
+    /// Continuation token for the next page; nil for backends that list the
+    /// whole directory in one response.
+    private var nextToken: String?
     private let onError: (S3Error) -> Void
 
     /// Display name for the bucket/container in breadcrumbs (empty for root-only backends).
@@ -59,20 +62,27 @@ final class ObjectBrowserModel {
     /// instead of re-sorting 10k rows on every SwiftUI render pass.
     var sortDescriptors: [KeyPathComparator<S3Object>] = []
 
-    private var cachedSort: (inputs: (count: Int, descriptorCount: Int), rows: [S3Object])?
-    /// Filtered rows in the user's chosen order. Cached until the filtered set
-    /// or descriptors change. Descriptor identity is approximated by count —
-    /// the table only ever swaps between no-sort and one-column sort.
+    private struct SortedCache {
+        let term: String
+        let count: Int
+        let descriptors: [KeyPathComparator<S3Object>]
+        let rows: [S3Object]
+    }
+    private var cachedSort: SortedCache?
+    /// Filtered rows in the user's chosen order. Cached until the filter or the
+    /// sort descriptors change — a count alone would keep the old order when the
+    /// user switches column or reverses direction.
     func sortedVisibleObjects() -> [S3Object] {
+        let term = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         let filtered = filteredObjects
-        let key = (count: filtered.count, descriptorCount: sortDescriptors.count)
         if let cached = cachedSort,
-           cached.inputs.count == key.count,
-           cached.inputs.descriptorCount == key.descriptorCount {
+           cached.term == term,
+           cached.count == filtered.count,
+           cached.descriptors == sortDescriptors {
             return cached.rows
         }
         let rows = sortDescriptors.isEmpty ? filtered : filtered.sorted(using: sortDescriptors)
-        cachedSort = (key, rows)
+        cachedSort = SortedCache(term: term, count: filtered.count, descriptors: sortDescriptors, rows: rows)
         return rows
     }
 
@@ -108,7 +118,8 @@ final class ObjectBrowserModel {
             guard generation == self.generation else { return }
             objects = Self.sorted(page.objects)
             cachedSort = nil
-            hasMore = page.isTruncated
+            nextToken = page.nextToken
+            hasMore = page.isTruncated && page.nextToken != nil
             let keys = Set(objects.map(\.key))
             selection.formIntersection(keys)
         } catch is CancellationError {
@@ -125,18 +136,24 @@ final class ObjectBrowserModel {
 
     func loadMore() async {
         guard hasMore, !isLoading, !isLoadingMore else { return }
+        guard let token = nextToken else {
+            hasMore = false
+            return
+        }
         let generation = self.generation
         isLoadingMore = true
         defer { isLoadingMore = false }
         loadMoreError = nil
 
         do {
-            let page = try await backend.list(prefix: prefix, maxKeys: 1000)
+            let page = try await backend.list(prefix: prefix, maxKeys: 1000, continuationToken: token)
             guard generation == self.generation else { return }
             let existing = Set(objects.map(\.key))
             objects = Self.sorted(objects + page.objects.filter { !existing.contains($0.key) })
             cachedSort = nil
-            hasMore = page.isTruncated
+            nextToken = page.nextToken
+            // A token that does not advance would loop forever.
+            hasMore = page.isTruncated && page.nextToken != nil && page.nextToken != token
         } catch is CancellationError {
             return
         } catch {
@@ -158,6 +175,7 @@ final class ObjectBrowserModel {
         selection.removeAll()
         searchText = ""
         hasMore = false
+        nextToken = nil
         loadError = nil
         loadMoreError = nil
         await reload()

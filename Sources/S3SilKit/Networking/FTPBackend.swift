@@ -7,7 +7,8 @@ public struct FTPBackend: StorageBackend, Sendable {
 
     private let profile: ConnectionProfile
     private let credentials: S3Credentials
-    private let baseURL: String  // ftp[s]://host:port/basePath/
+    private let origin: String   // ftp[s]://host:port
+    private let basePath: String // "" or "/dir/" (unencoded)
     private let curlPath = "/usr/bin/curl"
 
     public init(profile: ConnectionProfile, credentials: S3Credentials) {
@@ -15,54 +16,75 @@ public struct FTPBackend: StorageBackend, Sendable {
         self.credentials = credentials
 
         let scheme = profile.useTLS ? "ftps" : "ftp"
-        let host = profile.host
         let port = profile.port ?? (profile.useTLS ? 990 : 21)
         var path = profile.basePath
         if !path.isEmpty && !path.hasPrefix("/") { path = "/" + path }
-        if !path.hasSuffix("/") { path += "/" }
+        if !path.isEmpty && !path.hasSuffix("/") { path += "/" }
 
-        baseURL = "\(scheme)://\(host):\(port)\(path)"
+        origin = "\(scheme)://\(profile.host):\(port)"
+        basePath = path
     }
 
-    // MARK: - Helpers
+    // MARK: - URL and command paths
+
+    /// Percent-encodes everything that is not URL-path safe. Curl decodes the
+    /// path before sending it over FTP, so a literal `%` must become `%25` and a
+    /// space `%20`; leaving them raw makes curl target a different file.
+    static func encodePathComponent(_ component: String) -> String {
+        component.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? component
+    }
+
+    private static func encodePath(_ path: String) -> String {
+        path.split(separator: "/", omittingEmptySubsequences: false)
+            .map { encodePathComponent(String($0)) }
+            .joined(separator: "/")
+    }
 
     private func urlPath(_ suffix: String) -> String {
-        let base = baseURL.hasSuffix("/") ? String(baseURL.dropLast()) : baseURL
+        let base = basePath.hasSuffix("/") ? String(basePath.dropLast()) : basePath
         let cleanSuffix = suffix.hasPrefix("/") ? suffix : "/" + suffix
-        return base + cleanSuffix
+        return origin + Self.encodePath(base) + Self.encodePath(cleanSuffix)
     }
 
     private func absolutePath(_ suffix: String) -> String {
-        if profile.basePath.isEmpty { return suffix.trimmingCharacters(in: CharacterSet(charactersIn: "/")) }
-        return "\(profile.basePath)/\(suffix)"
-            .replacingOccurrences(of: "//", with: "/")
+        if basePath.isEmpty { return suffix.trimmingCharacters(in: CharacterSet(charactersIn: "/")) }
+        return "\(basePath)/\(suffix)".replacingOccurrences(of: "//", with: "/")
+    }
+
+    /// A path for an FTP command (`DELE`, `MKD`, `RMD`, `MLSD`). A line break in
+    /// a name would start a second command on the control connection.
+    private func commandPath(_ suffix: String) throws -> String {
+        let path = absolutePath(suffix)
+        guard !path.contains("\r"), !path.contains("\n") else {
+            throw S3Error.validation("This name contains a line break and cannot be used over FTP.")
+        }
+        return path
     }
 
     // MARK: - List
 
-    public func list(prefix: String, maxKeys: Int) async throws -> ObjectListing {
+    public func list(prefix: String, maxKeys: Int, continuationToken: String?) async throws -> ObjectListing {
         let dirPath = prefix.hasSuffix("/") ? prefix : prefix + "/"
-        let absDir = absolutePath(dirPath)
+        let absDir = try commandPath(dirPath)
+        let transferURL = urlPath(dirPath)
 
         // Try MLSD first, then fall back to plain LIST.
         var listing: String
         do {
             var mlsdArgs = buildBaseArgs()
-            mlsdArgs.append(contentsOf: ["--list-only", "-Q", "MLSD \(absDir)", urlPath(dirPath)])
+            mlsdArgs.append(contentsOf: ["--list-only", "-Q", "MLSD \(absDir)", transferURL])
             listing = try await runCurl(mlsdArgs)
             if listing.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 throw S3Error(message: "empty listing")
             }
         } catch {
             var listArgs = buildBaseArgs()
-            listArgs.append(urlPath(dirPath))
+            listArgs.append(transferURL)
             listing = try await runCurl(listArgs)
         }
 
         let entries = RemoteListingParser.parse(listing: listing)
-        let limited = Array(entries.prefix(maxKeys > 0 ? maxKeys : entries.count))
-
-        let objects = limited.map { entry -> S3Object in
+        let objects = entries.map { entry -> S3Object in
             let key = prefix.isEmpty ? entry.name : joinKeyPath(prefix, entry.name)
             let displayKey = entry.isDirectory && !key.hasSuffix("/") ? key + "/" : key
             let displayName = entry.isDirectory && !entry.name.hasSuffix("/") ? entry.name + "/" : entry.name
@@ -76,7 +98,8 @@ public struct FTPBackend: StorageBackend, Sendable {
             )
         }
 
-        return ObjectListing(objects: objects, nextToken: nil, isTruncated: limited.count < entries.count)
+        // One LIST/MLSD returns the whole directory; there is no second page.
+        return ObjectListing(objects: objects, nextToken: nil, isTruncated: false)
     }
 
     private func joinKeyPath(_ prefix: String, _ name: String) -> String {
@@ -89,10 +112,10 @@ public struct FTPBackend: StorageBackend, Sendable {
     public func createFolder(_ key: String) async throws {
         var cleanKey = key
         if cleanKey.hasSuffix("/") { cleanKey = String(cleanKey.dropLast()) }
-        let absPath = absolutePath(cleanKey)
+        let absPath = try commandPath(cleanKey)
 
         var args = buildBaseArgs()
-        args.append(contentsOf: ["-Q", "MKD \(absPath)", baseURL])
+        args.append(contentsOf: ["-Q", "MKD \(absPath)", urlPath("")])
         _ = try await runCurl(args)
     }
 
@@ -106,16 +129,7 @@ public struct FTPBackend: StorageBackend, Sendable {
 
         if !fileKeys.isEmpty {
             status("Deleting \(fileKeys.count) file\(fileKeys.count == 1 ? "" : "s")…")
-            for key in fileKeys {
-                let absPath = absolutePath(key)
-                var args = buildBaseArgs()
-                args.append(contentsOf: ["-Q", "DELE \(absPath)", baseURL])
-                do {
-                    _ = try await runCurl(args)
-                } catch {
-                    throw S3Error(message: "Failed to delete \(key): \(error.localizedDescription)")
-                }
-            }
+            try await deleteFilesOnOneConnection(fileKeys)
         }
 
         for folder in folderKeys {
@@ -127,7 +141,7 @@ public struct FTPBackend: StorageBackend, Sendable {
     private func deleteFolderContents(folder: String, status: @escaping @Sendable (String) -> Void) async throws {
         let folderPath = folder.hasSuffix("/") ? folder : folder + "/"
 
-        let listing = try await list(prefix: folderPath, maxKeys: 10000)
+        let listing = try await list(prefix: folderPath, maxKeys: 0)
         let objects = listing.objects
 
         let subfolders = objects.filter { $0.isFolder }
@@ -137,22 +151,37 @@ public struct FTPBackend: StorageBackend, Sendable {
             try await deleteFolderContents(folder: sub.key, status: status)
         }
 
-        for file in files {
-            let absPath = absolutePath(file.key)
+        try await deleteFilesOnOneConnection(files.map(\.key))
+
+        let cleanFolder = folder.hasSuffix("/") ? String(folder.dropLast()) : folder
+        let absPath = try commandPath(cleanFolder)
+        var args = buildBaseArgs()
+        args.append(contentsOf: ["-Q", "RMD \(absPath)", urlPath("")])
+        // A refused RMD leaves an empty folder behind; report it instead of
+        // claiming the delete succeeded.
+        _ = try await runCurl(args)
+    }
+
+    /// Sends many DELE commands over one login. Curl cannot report which single
+    /// command failed, so leftovers surface through the final RMD (folder case)
+    /// or the reload after delete (selection case).
+    private func deleteFilesOnOneConnection(_ keys: [String]) async throws {
+        let batchSize = 50
+        var index = 0
+        while index < keys.count {
+            let batch = Array(keys[index..<min(index + batchSize, keys.count)])
             var args = buildBaseArgs()
-            args.append(contentsOf: ["-Q", "DELE \(absPath)", baseURL])
+            for key in batch {
+                args.append(contentsOf: ["-Q", "DELE \(try commandPath(key))"])
+            }
+            args.append(urlPath(""))
             do {
                 _ = try await runCurl(args)
             } catch {
-                throw S3Error(message: "Failed to delete \(file.key): \(error.localizedDescription)")
+                throw S3Error(message: "Failed to delete \(batch[0]): \(error.localizedDescription)")
             }
+            index += batchSize
         }
-
-        let cleanFolder = folder.hasSuffix("/") ? String(folder.dropLast()) : folder
-        let absPath = absolutePath(cleanFolder)
-        var args = buildBaseArgs()
-        args.append(contentsOf: ["-Q", "RMD \(absPath)", baseURL])
-        _ = try? await runCurl(args)
     }
 
     // MARK: - Download
@@ -161,7 +190,7 @@ public struct FTPBackend: StorageBackend, Sendable {
                          progress: @escaping @Sendable (Int64, Int64) -> Void) async throws {
         let filePath = urlPath(key)
 
-        var args = buildBaseArgs()
+        var args = buildBaseArgs(maxTime: nil)
         args.append(contentsOf: ["-o", destination.path, filePath])
 
         let task = Process()
@@ -170,8 +199,10 @@ public struct FTPBackend: StorageBackend, Sendable {
 
         let stdoutPipe = Pipe()
         let stderrPipe = Pipe()
+        let stdinPipe = Pipe()
         task.standardOutput = stdoutPipe
         task.standardError = stderrPipe
+        task.standardInput = stdinPipe
 
         let pollingTask = Task.detached {
             var lastSize: Int64 = 0
@@ -180,7 +211,8 @@ public struct FTPBackend: StorageBackend, Sendable {
                 if let attrs = try? FileManager.default.attributesOfItem(atPath: destination.path),
                    let size = attrs[.size] as? Int64,
                    size > lastSize {
-                    await MainActor.run { progress(size, size) }
+                    // total 0 makes the queue fall back to the size from the listing.
+                    await MainActor.run { progress(size, 0) }
                     lastSize = size
                 }
             }
@@ -189,8 +221,11 @@ public struct FTPBackend: StorageBackend, Sendable {
         do {
             try await withTaskCancellationHandler {
                 try task.run()
+                writeConfig(to: stdinPipe)
                 task.waitUntilExit()
                 pollingTask.cancel()
+
+                if Task.isCancelled { throw CancellationError() }
 
                 if task.terminationStatus != 0 {
                     let errData = stderrPipe.fileHandleForReading.readDataToEndOfFile()
@@ -226,10 +261,7 @@ public struct FTPBackend: StorageBackend, Sendable {
             return 0
         }()
 
-        var args = buildBaseArgs()
-        if profile.useTLS, profile.endpoint.contains("insecure") {
-            args.append("--insecure")
-        }
+        var args = buildBaseArgs(maxTime: nil)
         args.append(contentsOf: ["-T", fileURL.path, filePath])
 
         do {
@@ -242,19 +274,38 @@ public struct FTPBackend: StorageBackend, Sendable {
 
     // MARK: - Private: curl execution
 
-    private func buildBaseArgs() -> [String] {
-        var args = ["--connect-timeout", "30", "--max-time", "300", "-sS"]
-
-        if !credentials.accessKeyID.isEmpty {
-            let password = credentials.secretAccessKey.isEmpty ? "" : credentials.secretAccessKey
-            args.append(contentsOf: ["--user", "\(credentials.accessKeyID):\(password)"])
-        }
-
+    private func buildBaseArgs(maxTime: Int? = 300) -> [String] {
+        var args = ["--connect-timeout", "30", "-sS"]
+        if let maxTime { args.append(contentsOf: ["--max-time", "\(maxTime)"]) }
+        if userConfig() != nil { args.append(contentsOf: ["-K", "-"]) }
         if profile.useTLS, profile.endpoint.contains("insecure") {
             args.append("--insecure")
         }
-
         return args
+    }
+
+    /// Credentials travel through curl's stdin config (`-K -`), never argv:
+    /// every local process can read another process's arguments with `ps`.
+    private func userConfig() -> String? {
+        guard !credentials.accessKeyID.isEmpty else { return nil }
+        let user = credentials.accessKeyID
+        let password = credentials.secretAccessKey
+        guard !user.contains(where: { $0.isNewline }),
+              !password.contains(where: { $0.isNewline }) else { return nil }
+        func escape(_ value: String) -> String {
+            value
+                .replacingOccurrences(of: "\\", with: "\\\\")
+                .replacingOccurrences(of: "\"", with: "\\\"")
+        }
+        return "user = \"\(escape(user)):\(escape(password))\"\n"
+    }
+
+    private func writeConfig(to pipe: Pipe) {
+        let handle = pipe.fileHandleForWriting
+        if let config = userConfig() {
+            handle.write(Data(config.utf8))
+        }
+        handle.closeFile()
     }
 
     private func runCurl(_ args: [String]) async throws -> String {
@@ -264,15 +315,22 @@ public struct FTPBackend: StorageBackend, Sendable {
 
         let stdoutPipe = Pipe()
         let stderrPipe = Pipe()
+        let stdinPipe = Pipe()
         task.standardOutput = stdoutPipe
         task.standardError = stderrPipe
+        task.standardInput = stdinPipe
 
         return try await withTaskCancellationHandler {
             try task.run()
-            task.waitUntilExit()
-
+            writeConfig(to: stdinPipe)
+            // Read while curl runs: waiting for exit first deadlocks when a
+            // listing fills the 64 KiB pipe buffer.
             let outData = stdoutPipe.fileHandleForReading.readDataToEndOfFile()
             let errData = stderrPipe.fileHandleForReading.readDataToEndOfFile()
+            task.waitUntilExit()
+
+            if Task.isCancelled { throw CancellationError() }
+
             let stdout = String(data: outData, encoding: .utf8) ?? ""
             let stderr = String(data: errData, encoding: .utf8) ?? ""
 
@@ -288,12 +346,5 @@ public struct FTPBackend: StorageBackend, Sendable {
         } onCancel: {
             task.terminate()
         }
-    }
-
-    private func joinPath(_ base: String, _ component: String) -> String {
-        if base.isEmpty { return component }
-        if component.isEmpty { return base }
-        if base.hasSuffix("/") { return base + component }
-        return base + "/" + component
     }
 }

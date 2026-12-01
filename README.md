@@ -90,7 +90,7 @@ Shortcuts: Command-N new connection, Command-U upload, Command-D download, Shift
 swift test
 ```
 
-Current result: **64 tests in 3 suites, all passing** (Swift Testing), covering the official AWS SigV4 test vectors, presigned URLs, endpoint resolution, S3 XML parsing, listing dedupe, multipart sizing, provider ACL gating, profile storage, backward-compatible connection decoding, and FTP/MLSD/Unix/DOS listing parsers.
+Current result: **73 tests in 5 suites, all passing** (Swift Testing), covering the official AWS SigV4 test vectors, presigned URLs, endpoint resolution, S3 XML parsing, listing dedupe, multipart sizing, provider ACL gating, profile storage, backward-compatible connection decoding, FTP/MLSD/Unix/DOS listing parsers, SFTP recursive-delete path assembly and command-argument safety, WebDAV responses with split `propstat` blocks, FTP URL escaping, and continuation-token forwarding.
 
 An end-to-end smoke run against a local MinIO exercises bucket create/delete, object upload (including a multipart round-trip with byte-for-byte comparison), listings with pagination, presigned downloads, and batched deletes:
 

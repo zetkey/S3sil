@@ -105,8 +105,10 @@ public enum RemoteListingParser {
     /// (name may itself contain spaces → everything after the date is the name).
     /// Returns nil when the line doesn't match; caller falls back to the regex.
     static func parseUnixLineFast(_ line: String) -> ParsedEntry? {
-        var parts = line.split(separator: " ", omittingEmptySubsequences: true).map(Substring.init)
-        if parts.count < 7 { return nil }
+        let parts = line.split(separator: " ", omittingEmptySubsequences: true).map(Substring.init)
+        // perms, links, owner, group, size, month, day, time/year = 8 fields
+        // before the name; anything shorter would index out of bounds below.
+        guard parts.count >= 9 else { return nil }
 
         let perms = parts[0]
         let first = perms.first
@@ -179,14 +181,24 @@ public enum RemoteListingParser {
         return ParsedEntry(name: name, isDirectory: isDirectory, size: size, lastModified: date)
     }
 
+    private static let unixDateFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.dateFormat = "MMM d HH:mm yyyy"
+        f.timeZone = TimeZone.current
+        f.locale = Locale(identifier: "en_US_POSIX")
+        return f
+    }()
+
+    private static let dosDateFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.dateFormat = "MM-dd-yy hh:mma"
+        f.timeZone = TimeZone.current
+        f.locale = Locale(identifier: "en_US_POSIX")
+        return f
+    }()
+
     private static func parseUnixDate(_ s: String) -> Date? {
-        let withYear: DateFormatter = {
-            let f = DateFormatter()
-            f.dateFormat = "MMM d HH:mm yyyy"
-            f.timeZone = TimeZone.current
-            f.locale = Locale(identifier: "en_US_POSIX")
-            return f
-        }()
+        let withYear = unixDateFormatter
 
         let parts = s.split(separator: " ")
         guard parts.count >= 3 else { return nil }
@@ -246,10 +258,6 @@ public enum RemoteListingParser {
     }
 
     private static func parseDOSDate(_ dateStr: String, _ timeStr: String) -> Date? {
-        let f = DateFormatter()
-        f.dateFormat = "MM-dd-yy hh:mma"
-        f.timeZone = TimeZone.current
-        f.locale = Locale(identifier: "en_US_POSIX")
-        return f.date(from: "\(dateStr) \(timeStr.lowercased())")
+        dosDateFormatter.date(from: "\(dateStr) \(timeStr.lowercased())")
     }
 }

@@ -169,16 +169,14 @@ public struct ObjectHead: Sendable, Equatable {
     public var etag: String
     public var lastModified: Date?
     public var storageClass: String?
-    public var contentType: String?
     public var statusCode: Int
 
     public init(size: Int64, etag: String, lastModified: Date?, storageClass: String?,
-                contentType: String?, statusCode: Int) {
+                statusCode: Int) {
         self.size = size
         self.etag = etag
         self.lastModified = lastModified
         self.storageClass = storageClass
-        self.contentType = contentType
         self.statusCode = statusCode
     }
 }

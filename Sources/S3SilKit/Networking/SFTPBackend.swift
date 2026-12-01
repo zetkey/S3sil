@@ -38,43 +38,13 @@ public struct SFTPBackend: StorageBackend, Sendable {
 
     // MARK: - list
 
-    /// Absolute server path of the most recently listed directory (what the
-    /// server's `pwd` reports there). Empty until the first successful list.
-    public var lastRealPath: String { realPathBox.value }
-
-    /// Reference box — SFTPBackend is a struct copied per call.
-    private let realPathBox = RealPathBox()
-    private final class RealPathBox: @unchecked Sendable {
-        let lock = NSLock()
-        var storage = ""
-        var value: String {
-            get { lock.lock(); defer { lock.unlock() }; return storage }
-            set { lock.lock(); defer { lock.unlock() }; storage = newValue }
-        }
-    }
-
-    public func list(prefix: String, maxKeys: Int) async throws -> ObjectListing {
+    public func list(prefix: String, maxKeys: Int, continuationToken: String?) async throws -> ObjectListing {
         let path = remotePath(prefix)
-        // pwd rides along in the same batch — zero extra round trips — so the
-        // UI can show the real OS path (FileZilla's "remote site").
-        let commands = "pwd\nls -l \(escapeArg(path))"
-        let raw = try await runBatch(commands: commands)
-
-        var realPath = ""
-        var listing = raw
-        if let pwdRange = raw.range(of: "Remote working directory: ") {
-            let lineEnd = raw[pwdRange.upperBound...].firstIndex(of: "\n") ?? raw.endIndex
-            realPath = String(raw[pwdRange.upperBound..<lineEnd])
-                .trimmingCharacters(in: .whitespaces)
-            listing = String(raw[lineEnd...])
-        }
-        realPathBox.value = realPath
-
-        let entries = RemoteListingParser.parse(listing: stripSFTPPrompts(listing))
+        let raw = try await runBatch(commands: "ls -l \(try escapeArg(path))")
+        let entries = RemoteListingParser.parse(listing: stripSFTPPrompts(raw))
         let objects = entriesToObjects(entries, parentPrefix: prefix)
-
-        let limited = maxKeys > 0 ? Array(objects.prefix(maxKeys)) : objects
-        return ObjectListing(objects: limited, nextToken: nil, isTruncated: limited.count < objects.count)
+        // `ls -l` returns the whole directory; there is no second page.
+        return ObjectListing(objects: objects, nextToken: nil, isTruncated: false)
     }
 
     // MARK: - createFolder
@@ -82,7 +52,7 @@ public struct SFTPBackend: StorageBackend, Sendable {
     public func createFolder(_ key: String) async throws {
         let cleaned = key.hasSuffix("/") ? String(key.dropLast()) : key
         let path = remotePath(cleaned)
-        let commands = "mkdir \(escapeArg(path))"
+        let commands = "mkdir \(try escapeArg(path))"
         _ = try await runBatch(commands: commands)
     }
 
@@ -96,7 +66,7 @@ public struct SFTPBackend: StorageBackend, Sendable {
 
         if !fileKeys.isEmpty {
             status("Deleting \(fileKeys.count) file\(fileKeys.count == 1 ? "" : "s")…")
-            let cmds = fileKeys.map { "rm \(escapeArg(remotePath($0)))" }.joined(separator: "\n")
+            let cmds = try fileKeys.map { "rm \(try escapeArg(remotePath($0)))" }.joined(separator: "\n")
             _ = try await runBatch(commands: cmds)
         }
 
@@ -111,16 +81,17 @@ public struct SFTPBackend: StorageBackend, Sendable {
                 let dirs = allItems.filter { $0.isDirectory }
 
                 if !files.isEmpty {
-                    let rmCmds = files.map { "rm \(escapeArg($0.name))" }.joined(separator: "\n")
+                    let rmCmds = try files.map { "rm \(try escapeArg($0.path))" }.joined(separator: "\n")
                     _ = try await runBatch(commands: rmCmds)
                 }
                 if !dirs.isEmpty {
-                    let rmdirCmds = dirs.sorted(by: { $0.name > $1.name })
-                        .map { "rmdir \(escapeArg($0.name))" }.joined(separator: "\n")
+                    // Pre-order listing → reversed is children before parents.
+                    let rmdirCmds = try dirs.reversed()
+                        .map { "rmdir \(try escapeArg($0.path))" }.joined(separator: "\n")
                     _ = try await runBatch(commands: rmdirCmds)
                 }
             }
-            _ = try await runBatch(commands: "rmdir \(escapeArg(folderPath))")
+            _ = try await runBatch(commands: "rmdir \(try escapeArg(folderPath))")
         }
     }
 
@@ -132,7 +103,7 @@ public struct SFTPBackend: StorageBackend, Sendable {
         let localPath = destination.path
 
         // Get expected file size
-        let sizeRaw = try await runBatch(commands: "ls -l \(escapeArg(remote))")
+        let sizeRaw = try await runBatch(commands: "ls -l \(try escapeArg(remote))")
         let entries = RemoteListingParser.parse(listing: stripSFTPPrompts(sizeRaw))
         let totalSize = entries.first?.size ?? 0
 
@@ -153,7 +124,7 @@ public struct SFTPBackend: StorageBackend, Sendable {
         defer { progressTask.cancel() }
 
         try await withTaskCancellationHandler {
-            let commands = "get \(escapeArg(remote)) \(escapeArg(localPath))"
+            let commands = "get \(try escapeArg(remote)) \(try escapeArg(localPath))"
             _ = try await runBatch(commands: commands)
             progress(totalSize, totalSize)
         } onCancel: {
@@ -170,29 +141,38 @@ public struct SFTPBackend: StorageBackend, Sendable {
 
         let totalSize = (try? fileURL.resourceValues(forKeys: [.fileSizeKey]).fileSize).map(Int64.init) ?? 0
 
-        try await withTaskCancellationHandler {
-            let commands = "put \(escapeArg(localPath)) \(escapeArg(remote))"
-            _ = try await runBatch(commands: commands)
-            progress(totalSize, totalSize)
-        } onCancel: {}
+        _ = try await runBatch(commands: "put \(try escapeArg(localPath)) \(try escapeArg(remote))")
+        progress(totalSize, totalSize)
     }
 
     // MARK: - Recursive listing (for delete)
 
-    private func listRecursive(remoteFolder: String) async throws -> [RemoteListingParser.ParsedEntry] {
-        let commands = "ls -l \(escapeArg(remoteFolder))"
-        let raw = try await runBatch(commands: commands)
-        let entries = RemoteListingParser.parse(listing: stripSFTPPrompts(raw))
+    struct RecursiveItem: Sendable {
+        let path: String
+        let isDirectory: Bool
+    }
 
-        var all: [RemoteListingParser.ParsedEntry] = []
-        for entry in entries {
-            all.append(entry)
+    private func listRecursive(remoteFolder: String) async throws -> [RecursiveItem] {
+        try await Self.collectRecursively(parent: remoteFolder) { folder in
+            let raw = try await runBatch(commands: "ls -l \(try escapeArg(folder))")
+            return RemoteListingParser.parse(listing: stripSFTPPrompts(raw))
+        }
+    }
+
+    /// Walks a remote tree through an injected lister so the path assembly is
+    /// testable without an SSH server. Paths are full remote paths — a bare name
+    /// would make `rm` act in the session's home directory instead of the folder.
+    static func collectRecursively(
+        parent: String,
+        list: @Sendable (String) async throws -> [RemoteListingParser.ParsedEntry]
+    ) async throws -> [RecursiveItem] {
+        var all: [RecursiveItem] = []
+        for entry in try await list(parent) {
+            guard !entry.name.isEmpty, entry.name != ".", entry.name != ".." else { continue }
+            let path = parent.hasSuffix("/") ? parent + entry.name : parent + "/" + entry.name
+            all.append(RecursiveItem(path: path, isDirectory: entry.isDirectory))
             if entry.isDirectory {
-                let fullPath = remoteFolder.hasSuffix("/")
-                    ? remoteFolder + entry.name
-                    : remoteFolder + "/" + entry.name
-                let children = try await listRecursive(remoteFolder: fullPath)
-                all.append(contentsOf: children)
+                all.append(contentsOf: try await collectRecursively(parent: path, list: list))
             }
         }
         return all
@@ -269,8 +249,14 @@ public struct SFTPBackend: StorageBackend, Sendable {
             stdin: commands + "\nexit\n"
         )
 
+        // A cancelled transfer terminated the child; report it as cancellation,
+        // not as an authentication or command failure.
+        if Task.isCancelled { throw CancellationError() }
+
         // Non-zero exit = auth/connection failure (e.g. wrong password → 255).
+        // Drop the cached master so the next operation re-checks or rebuilds it.
         guard result.exitCode == 0 else {
+            MasterTracks.clear(controlPath)
             throw S3Error(
                 code: "SftpError",
                 message: Self.sftpCommandFailure(in: result.stderr)
@@ -320,88 +306,88 @@ public struct SFTPBackend: StorageBackend, Sendable {
     private func runProcess(executable: String, arguments: [String],
                             environment: [String: String],
                             stdin: String? = nil) async throws -> ProcessResult {
-        try await withCheckedThrowingContinuation { continuation in
-            let process = Process()
-            process.executableURL = URL(fileURLWithPath: executable)
-            process.arguments = arguments
-            process.environment = environment
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: executable)
+        process.arguments = arguments
+        process.environment = environment
 
-            let stdoutPipe = Pipe()
-            let stderrPipe = Pipe()
-            process.standardOutput = stdoutPipe
-            process.standardError = stderrPipe
-            var stdinPipe: Pipe?
-            if stdin != nil {
-                let pipe = Pipe()
-                process.standardInput = pipe
-                stdinPipe = pipe
-            }
+        let stdoutPipe = Pipe()
+        let stderrPipe = Pipe()
+        process.standardOutput = stdoutPipe
+        process.standardError = stderrPipe
+        var stdinPipe: Pipe?
+        if stdin != nil {
+            let pipe = Pipe()
+            process.standardInput = pipe
+            stdinPipe = pipe
+        }
 
-            do {
-                try process.run()
-            } catch {
-                continuation.resume(throwing: S3Error(
-                    code: "SftpError",
-                    message: "Failed to launch sftp: \(error.localizedDescription)"
-                ))
-                return
-            }
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                do {
+                    try process.run()
+                } catch {
+                    continuation.resume(throwing: S3Error(
+                        code: "SftpError",
+                        message: "Failed to launch sftp: \(error.localizedDescription)"
+                    ))
+                    return
+                }
 
-            // Write after run(): a payload larger than the 64 KiB pipe buffer
-            // would block forever if written before the child exists to drain it.
-            if let stdin, let pipe = stdinPipe {
-                let handle = pipe.fileHandleForWriting
+                // Write after run(): a payload larger than the 64 KiB pipe buffer
+                // would block forever if written before the child exists to drain it.
+                if let stdin, let pipe = stdinPipe {
+                    let handle = pipe.fileHandleForWriting
+                    DispatchQueue.global().async {
+                        handle.write(Data(stdin.utf8))
+                        handle.closeFile()
+                    }
+                }
+
+                // One reader per pipe, started before exit: waiting for exit first
+                // deadlocks once a pipe's 64 KiB buffer fills, and reading the same
+                // pipe from the delegate handler and again after exit duplicates data.
+                let output = OutputBox()
+                let group = DispatchGroup()
+                group.enter()
                 DispatchQueue.global().async {
-                    handle.write(Data(stdin.utf8))
-                    handle.closeFile()
+                    output.setOut(stdoutPipe.fileHandleForReading.readDataToEndOfFile())
+                    group.leave()
+                }
+                group.enter()
+                DispatchQueue.global().async {
+                    output.setErr(stderrPipe.fileHandleForReading.readDataToEndOfFile())
+                    group.leave()
+                }
+
+                process.terminationHandler = { proc in
+                    group.wait()
+                    continuation.resume(returning: ProcessResult(
+                        exitCode: proc.terminationStatus,
+                        stdout: String(data: output.stdout, encoding: .utf8) ?? "",
+                        stderr: String(data: output.stderr, encoding: .utf8) ?? ""
+                    ))
                 }
             }
-
-            // Drain stdout/stderr WHILE the child runs — waiting for exit first
-            // deadlocks on large listings: the 64 KiB pipe fills, sftp blocks
-            // writing, never exits, and the termination handler never fires.
-            var outBox = Data()
-            var errBox = Data()
-            let dataLock = NSLock()
-            stdoutPipe.fileHandleForReading.readabilityHandler = { handle in
-                let d = handle.availableData
-                if d.isEmpty { handle.readabilityHandler = nil; return }
-                dataLock.lock(); outBox.append(d); dataLock.unlock()
-            }
-            stderrPipe.fileHandleForReading.readabilityHandler = { handle in
-                let d = handle.availableData
-                if d.isEmpty { handle.readabilityHandler = nil; return }
-                dataLock.lock(); errBox.append(d); dataLock.unlock()
-            }
-
-            process.terminationHandler = { proc in
-                // Handlers may still hold the final bytes; read to EOF after exit.
-                let tailOut = stdoutPipe.fileHandleForReading.readDataToEndOfFile()
-                let tailErr = stderrPipe.fileHandleForReading.readDataToEndOfFile()
-                dataLock.lock()
-                outBox.append(tailOut)
-                errBox.append(tailErr)
-                let stdout = String(data: outBox, encoding: .utf8) ?? ""
-                let stderr = String(data: errBox, encoding: .utf8) ?? ""
-                dataLock.unlock()
-                continuation.resume(returning: ProcessResult(
-                    exitCode: proc.terminationStatus,
-                    stdout: stdout,
-                    stderr: stderr
-                ))
-            }
+        } onCancel: {
+            if process.isRunning { process.terminate() }
         }
     }
 
-    // MARK: - Temp files
+    /// Both pipes are read on background queues; a lock keeps the pair safe.
+    private final class OutputBox: @unchecked Sendable {
+        private let lock = NSLock()
+        private var out = Data()
+        private var err = Data()
 
-    private func writeTempFile(content: String, prefix: String) throws -> URL {
-        let dir = FileManager.default.temporaryDirectory
-        let url = dir.appendingPathComponent(prefix + UUID().uuidString)
-        try content.write(to: url, atomically: true, encoding: .utf8)
-        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
-        return url
+        func setOut(_ data: Data) { lock.lock(); out = data; lock.unlock() }
+        func setErr(_ data: Data) { lock.lock(); err = data; lock.unlock() }
+
+        var stdout: Data { lock.lock(); defer { lock.unlock() }; return out }
+        var stderr: Data { lock.lock(); defer { lock.unlock() }; return err }
     }
+
+    // MARK: - Temp files
 
     static func writeAskpassScript(password: String) throws -> URL {
         let safePass = password.replacingOccurrences(of: "'", with: "'\\''")
@@ -488,7 +474,7 @@ public struct SFTPBackend: StorageBackend, Sendable {
         }
 
         // In-process cache: skip the `ssh -O check` subprocess on every op.
-        if await masterUpTracks[controlPath] == true { return }
+        if MasterTracks.isUp(controlPath) { return }
 
         // Fast path: master already alive (e.g. from a previous app run).
         let check = Process()
@@ -503,7 +489,7 @@ public struct SFTPBackend: StorageBackend, Sendable {
         try? check.run()
         check.waitUntilExit()
         if check.terminationStatus == 0 {
-            masterUpTracks[controlPath] = true
+            MasterTracks.markUp(controlPath)
             return
         }
 
@@ -549,29 +535,42 @@ public struct SFTPBackend: StorageBackend, Sendable {
                 message: "Could not establish the SSH master connection (auth failed or host unreachable)."
             )
         }
-        masterUpTracks[controlPath] = true
+        MasterTracks.markUp(controlPath)
     }
 
     /// controlPath → master confirmed alive in this app run.
-    private static var masterUpTracks: [String: Bool] {
-        get { LockIsolatedBox.value }
-        set { LockIsolatedBox.value = newValue }
-    }
-
-    private final class LockIsolatedBox {
+    private enum MasterTracks {
         private static let lock = NSLock()
-        private static var storage: [String: Bool] = [:]
-        static var value: [String: Bool] {
-            get { lock.lock(); defer { lock.unlock() }; return storage }
-            set { lock.lock(); defer { lock.unlock() }; storage = newValue }
+        private static var up: Set<String> = []
+
+        static func isUp(_ path: String) -> Bool {
+            lock.lock(); defer { lock.unlock() }
+            return up.contains(path)
+        }
+
+        static func markUp(_ path: String) {
+            lock.lock(); up.insert(path); lock.unlock()
+        }
+
+        static func clear(_ path: String) {
+            lock.lock(); up.remove(path); lock.unlock()
         }
     }
 
     // MARK: - Shell escaping
 
-    private func escapeArg(_ s: String) -> String {
-        let escaped = s.replacingOccurrences(of: "'", with: "'\\''")
-        return "'\(escaped)'"
+    private func escapeArg(_ s: String) throws -> String {
+        try Self.commandArgument(s)
+    }
+
+    /// Quotes one sftp command argument and rejects line breaks: sftp reads its
+    /// command list line by line, so a name containing a newline would start a
+    /// second command.
+    static func commandArgument(_ value: String) throws -> String {
+        guard !value.contains(where: { $0 == "\n" || $0 == "\r" }) else {
+            throw S3Error.validation("This name contains a line break and cannot be used over SFTP.")
+        }
+        return "'\(value.replacingOccurrences(of: "'", with: "'\\''"))'"
     }
 }
 

@@ -14,8 +14,13 @@ public struct S3BucketBackend: StorageBackend, Sendable {
         self.container = bucket
     }
 
-    public func list(prefix: String, maxKeys: Int) async throws -> ObjectListing {
-        try await client.listObjects(bucket: bucket, prefix: prefix, maxKeys: maxKeys)
+    public func list(prefix: String, maxKeys: Int, continuationToken: String?) async throws -> ObjectListing {
+        try await client.listObjects(
+            bucket: bucket,
+            prefix: prefix,
+            continuationToken: continuationToken,
+            maxKeys: maxKeys
+        )
     }
 
     public func createFolder(_ key: String) async throws {

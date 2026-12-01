@@ -72,13 +72,6 @@ public enum ProviderKind: String, Codable, CaseIterable, Identifiable, Sendable 
         }
     }
 
-    public var requiresEndpoint: Bool {
-        switch self {
-        case .aws, .cloudflareR2: return false
-        default: return true
-        }
-    }
-
     public var defaultScheme: String {
         switch self {
         case .minio: return "http"

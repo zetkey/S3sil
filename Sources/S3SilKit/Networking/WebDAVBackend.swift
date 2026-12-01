@@ -38,7 +38,7 @@ public struct WebDAVBackend: StorageBackend, Sendable {
 
     // MARK: - StorageBackend
 
-    public func list(prefix: String, maxKeys: Int) async throws -> ObjectListing {
+    public func list(prefix: String, maxKeys: Int, continuationToken: String?) async throws -> ObjectListing {
         let url = urlForKey(prefix)
         var request = buildRequest(method: "PROPFIND", url: url)
         request.setValue("1", forHTTPHeaderField: "Depth")
@@ -46,8 +46,8 @@ public struct WebDAVBackend: StorageBackend, Sendable {
 
         let (data, _) = try await execute(request)
         let entries = applyAmbiguousFolderHeuristic(try parsePropfind(data, relativeTo: url))
-        let limited = Array(entries.prefix(maxKeys))
-        return ObjectListing(objects: limited, nextToken: nil, isTruncated: false)
+        // Depth 1 returns the whole directory; there is no second page to fetch.
+        return ObjectListing(objects: entries, nextToken: nil, isTruncated: false)
     }
 
     public func createFolder(_ key: String) async throws {
@@ -303,15 +303,31 @@ private final class PropfindDelegate: NSObject, XMLParserDelegate {
     private var currentPath: [String] = []
     private var currentText: String = ""
 
-    // Per-response accumulators
+    /// Properties are collected per `propstat` and merged into the response only
+    /// when that `propstat` is 2xx. Servers that answer one block with 200 and
+    /// another with 404 must not lose the values the 200 block reported.
+    private struct Props {
+        var displayName: String?
+        var contentLength: Int64?
+        var lastModified: Date?
+        var etag: String?
+        var isCollection: Bool?
+        var contentType: String?
+
+        mutating func merge(_ other: Props) {
+            if let value = other.displayName { displayName = value }
+            if let value = other.contentLength { contentLength = value }
+            if let value = other.lastModified { lastModified = value }
+            if let value = other.etag { etag = value }
+            if let value = other.isCollection { isCollection = value }
+            if let value = other.contentType { contentType = value }
+        }
+    }
+
     private var currentHref: String?
-    private var currentDisplayName: String?
-    private var currentContentLength: Int64 = 0
-    private var currentLastModified: Date?
-    private var currentEtag: String?
-    private var currentIsCollection: Bool = false
-    private var currentContentType: String?
-    private var currentPropstatStatus: Int?  // nil until we see the status
+    private var responseProps = Props()
+    private var propstatProps = Props()
+    private var currentPropstatStatus: Int?
 
     private var insideResponse = false
     private var insidePropstat = false
@@ -333,6 +349,7 @@ private final class PropfindDelegate: NSObject, XMLParserDelegate {
             resetResponseState()
         } else if localName == "propstat" {
             insidePropstat = true
+            propstatProps = Props()
             currentPropstatStatus = nil
         }
     }
@@ -348,30 +365,22 @@ private final class PropfindDelegate: NSObject, XMLParserDelegate {
                 case "status":
                     currentPropstatStatus = parseStatus(text)
                 case "getcontentlength":
-                    currentContentLength = Int64(text) ?? 0
+                    propstatProps.contentLength = Int64(text)
                 case "getlastmodified":
-                    currentLastModified = Self.parseDate(text)
+                    propstatProps.lastModified = Self.parseDate(text)
                 case "getetag":
-                    currentEtag = text.trimmingCharacters(in: CharacterSet(charactersIn: "\""))
+                    propstatProps.etag = text.trimmingCharacters(in: CharacterSet(charactersIn: "\""))
                 case "displayname":
-                    currentDisplayName = text.isEmpty ? nil : text
+                    propstatProps.displayName = text.isEmpty ? nil : text
                 case "collection":
-                    currentIsCollection = true
+                    propstatProps.isCollection = true
                 case "getcontenttype":
-                    currentContentType = text.isEmpty ? nil : text
+                    propstatProps.contentType = text.isEmpty ? nil : text
                 case "propstat":
-                    // Only keep values if status was 2xx
                     if let status = currentPropstatStatus, (200..<300).contains(status) {
-                        // values already set
-                    } else {
-                        // Non-2xx propstat: discard
-                        currentContentLength = 0
-                        currentLastModified = nil
-                        currentEtag = ""
-                        currentIsCollection = false
-                        currentContentType = nil
-                        currentDisplayName = nil
+                        responseProps.merge(propstatProps)
                     }
+                    propstatProps = Props()
                     insidePropstat = false
                 default:
                     break
@@ -407,12 +416,8 @@ private final class PropfindDelegate: NSObject, XMLParserDelegate {
 
     private func resetResponseState() {
         currentHref = nil
-        currentDisplayName = nil
-        currentContentLength = 0
-        currentLastModified = nil
-        currentEtag = ""
-        currentIsCollection = false
-        currentContentType = nil
+        responseProps = Props()
+        propstatProps = Props()
         currentPropstatStatus = nil
     }
 
@@ -441,21 +446,21 @@ private final class PropfindDelegate: NSObject, XMLParserDelegate {
         if key.isEmpty { return }
 
         // Determine kind
-        let isFolder: Bool = currentIsCollection
+        let isFolder: Bool = (responseProps.isCollection ?? false)
             || key.hasSuffix("/")
-            || (currentContentType?.lowercased().contains("directory") == true)
+            || (responseProps.contentType?.lowercased().contains("directory") == true)
         let kind: S3Object.Kind = isFolder ? .folder : .file
 
-        let name = currentDisplayName
+        let name = responseProps.displayName
             ?? key.split(separator: "/").last.map(String.init)
             ?? key
 
         let entry = S3Object(
             key: key,
             name: name,
-            size: currentContentLength,
-            lastModified: currentLastModified,
-            etag: currentEtag ?? "",
+            size: responseProps.contentLength ?? 0,
+            lastModified: responseProps.lastModified,
+            etag: responseProps.etag ?? "",
             storageClass: nil,
             kind: kind
         )

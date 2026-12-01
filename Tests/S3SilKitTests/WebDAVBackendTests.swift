@@ -75,6 +75,35 @@ struct WebDAVBackendTests {
         #expect(file?.isFolder == false)
     }
 
+    @Test func splitPropstatKeepsPropertiesFromThe200Block() throws {
+        let backend = try makeBackend("http://localhost:8080")
+        let xml = """
+        <?xml version="1.0" encoding="utf-8"?>
+        <D:multistatus xmlns:D="DAV:">
+          <D:response>
+            <D:href>/photos/</D:href>
+            <D:propstat>
+              <D:prop>
+                <D:displayname>photos</D:displayname>
+                <D:resourcetype><D:collection/></D:resourcetype>
+              </D:prop>
+              <D:status>HTTP/1.1 200 OK</D:status>
+            </D:propstat>
+            <D:propstat>
+              <D:prop><D:getcontentlength/></D:prop>
+              <D:status>HTTP/1.1 404 Not Found</D:status>
+            </D:propstat>
+          </D:response>
+        </D:multistatus>
+        """
+
+        let entries = try backend.parsePropfind(Data(xml.utf8), relativeTo: backend.urlForKey(""))
+        let folder = try #require(entries.first)
+        // A 404 propstat for getcontentlength must not erase the collection flag.
+        #expect(folder.isFolder == true)
+        #expect(folder.name == "photos")
+    }
+
     @Test func standardServerKeepsExtensionlessZeroByteFile() throws {
         let backend = try makeBackend("http://localhost:8080")
         let xml = """
