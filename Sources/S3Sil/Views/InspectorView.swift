@@ -126,7 +126,7 @@ struct InspectorView: View {
                     .lineLimit(8)
                     .padding(8)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(.background.opacity(0.6), in: RoundedRectangle(cornerRadius: 8))
+                    .background(.background.opacity(0.6), in: RoundedRectangle(cornerRadius: 7))
                 HStack {
                     Button {
                         FilePanels.copy(url.absoluteString)
@@ -159,7 +159,7 @@ struct InspectorView: View {
                 .foregroundStyle(.secondary)
             Text("Folders are not included in the size total.")
                 .font(.caption)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.secondary)
             HStack {
                 Button {
                     app.downloadSelected()

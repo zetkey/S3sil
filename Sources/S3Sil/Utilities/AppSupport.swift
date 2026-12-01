@@ -122,15 +122,17 @@ extension ProviderKind {
 }
 
 struct ProviderBadge: View {
+    @Environment(AppState.self) private var app
     let provider: ProviderKind
     var size: CGFloat = 22
 
     var body: some View {
         Image(systemName: provider.symbolName)
             .font(.system(size: size * 0.48, weight: .semibold))
+            .symbolRenderingMode(.hierarchical)
             .foregroundStyle(.white)
             .frame(width: size, height: size)
-            .background(provider.tint.gradient, in: RoundedRectangle(cornerRadius: size * 0.26, style: .continuous))
+            .background(app.providerColor(provider), in: RoundedRectangle(cornerRadius: size * 0.26, style: .continuous))
             .help(provider.displayName)
     }
 }
@@ -163,6 +165,24 @@ struct LoadingOverlay: View {
         .padding(26)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(.separator.opacity(0.5)))
+    }
+}
+
+/// Capsule label for endpoint, region, addressing, and ACL metadata.
+/// One implementation shared by the overview and the create-bucket sheet.
+struct MetadataPill: View {
+    let icon: String
+    let text: String
+    var compact = false
+
+    var body: some View {
+        Label(text, systemImage: icon)
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .padding(.horizontal, compact ? 9 : 10)
+            .padding(.vertical, compact ? 5 : 6)
+            .background(.regularMaterial, in: Capsule())
+            .overlay(Capsule().strokeBorder(.separator.opacity(0.5)))
     }
 }
 

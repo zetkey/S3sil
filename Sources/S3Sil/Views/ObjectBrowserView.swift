@@ -72,7 +72,8 @@ struct ObjectBrowserView: View {
         .onChange(of: model.prefix) { _, _ in
             selectionAnchor = nil
         }
-        .onChange(of: sortOrder) { _, _ in
+        .onChange(of: sortOrder) { _, newOrder in
+            model.sortDescriptors = newOrder
             selectionAnchor = nil
         }
         .onChange(of: model.objectsRevision) { _, _ in
@@ -155,8 +156,7 @@ struct ObjectBrowserView: View {
     // MARK: - Content
 
     private var visibleObjects: [S3Object] {
-        model.sortDescriptors = sortOrder
-        return model.sortedVisibleObjects()
+        model.sortedVisibleObjects()
     }
 
     private var content: some View {
@@ -461,7 +461,7 @@ struct ObjectBrowserView: View {
                 Text("\(folders) folder\(folders == 1 ? "" : "s") · \(files) object\(files == 1 ? "" : "s")")
                 if !model.searchText.isEmpty {
                     Text("of \(model.objects.count)")
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(.secondary)
                 }
                 if model.hasMore {
                     Button {
@@ -481,7 +481,7 @@ struct ObjectBrowserView: View {
             }
             Text(model.prefix.isEmpty ? "/" : "/" + model.prefix)
                 .font(.system(.caption2, design: .monospaced))
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.secondary)
                 .lineLimit(1)
                 .truncationMode(.middle)
         }

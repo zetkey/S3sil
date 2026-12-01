@@ -1,0 +1,3552 @@
+[
+ {
+  "command": "frame.create",
+  "params": {
+   "preset": null,
+   "width": 1240,
+   "height": 820,
+   "x": 0,
+   "y": 0,
+   "name": "01 Bucket Overview",
+   "props": {
+    "fill": "#F5F5F7"
+   }
+  },
+  "as": "f1"
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "sidebar",
+   "x": 0,
+   "y": 0,
+   "width": 260,
+   "height": 820,
+   "props": {
+    "fill": "#EEEFF1"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "sidebar_edge",
+   "x": 260,
+   "y": 0,
+   "width": 1,
+   "height": 820,
+   "props": {
+    "fill": "#E4E4E8"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "nav_title",
+   "x": 18,
+   "y": 18,
+   "text": "S3Sil",
+   "props": {
+    "fontSize": 20,
+    "fill": "#1D1D1F",
+    "fontStyle": "Bold"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "sec_conn",
+   "x": 18,
+   "y": 60,
+   "text": "CONNECTIONS",
+   "props": {
+    "fontSize": 11,
+    "fill": "#A1A1A6",
+    "fontStyle": "Semibold",
+    "letterSpacing": 0.8
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "row_sel_0",
+   "x": 8,
+   "y": 82,
+   "width": 244,
+   "height": 34,
+   "props": {
+    "fill": "#D8D8DC",
+    "cornerRadius": 8,
+    "cornerSmoothing": 0.8
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "ic_0_chip",
+   "x": 20,
+   "y": 90,
+   "width": 20,
+   "height": 20,
+   "props": {
+    "fill": "#FF9500",
+    "cornerRadius": 5.2,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "nm_0",
+   "x": 50,
+   "y": 87,
+   "text": "AWS S3",
+   "props": {
+    "fontSize": 14,
+    "fill": "#1D1D1F",
+    "fontStyle": "Medium"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "sub_0",
+   "x": 50,
+   "y": 105,
+   "text": "cloud.fill",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "ic_1_chip",
+   "x": 20,
+   "y": 132,
+   "width": 20,
+   "height": 20,
+   "props": {
+    "fill": "#5E5CE6",
+    "cornerRadius": 5.2,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "nm_1",
+   "x": 50,
+   "y": 129,
+   "text": "Cloudflare R2",
+   "props": {
+    "fontSize": 14,
+    "fill": "#1D1D1F",
+    "fontStyle": "Medium"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "sub_1",
+   "x": 50,
+   "y": 147,
+   "text": "cloud.bolt.fill",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "ic_2_chip",
+   "x": 20,
+   "y": 174,
+   "width": 20,
+   "height": 20,
+   "props": {
+    "fill": "#FF3B30",
+    "cornerRadius": 5.2,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "nm_2",
+   "x": 50,
+   "y": 171,
+   "text": "Hitachi HCP",
+   "props": {
+    "fontSize": 14,
+    "fill": "#1D1D1F",
+    "fontStyle": "Medium"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "sub_2",
+   "x": 50,
+   "y": 189,
+   "text": "building.2.fill",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "ic_3_chip",
+   "x": 20,
+   "y": 216,
+   "width": 20,
+   "height": 20,
+   "props": {
+    "fill": "#FF375F",
+    "cornerRadius": 5.2,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "nm_3",
+   "x": 50,
+   "y": 213,
+   "text": "MinIO",
+   "props": {
+    "fontSize": 14,
+    "fill": "#1D1D1F",
+    "fontStyle": "Medium"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "sub_3",
+   "x": 50,
+   "y": 231,
+   "text": "externaldrive.connected.to.line.below",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "sec_bkt",
+   "x": 18,
+   "y": 254,
+   "text": "BUCKETS",
+   "props": {
+    "fontSize": 11,
+    "fill": "#A1A1A6",
+    "fontStyle": "Semibold",
+    "letterSpacing": 0.8
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "bic_0_chip",
+   "x": 20,
+   "y": 283,
+   "width": 16,
+   "height": 16,
+   "props": {
+    "fill": "#0A84FF",
+    "cornerRadius": 4.16,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "bkt_0",
+   "x": 44,
+   "y": 281,
+   "text": "backup-assets",
+   "props": {
+    "fontSize": 13,
+    "fill": "#1D1D1F"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "bic_1_chip",
+   "x": 20,
+   "y": 313,
+   "width": 16,
+   "height": 16,
+   "props": {
+    "fill": "#0A84FF",
+    "cornerRadius": 4.16,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "bkt_1",
+   "x": 44,
+   "y": 311,
+   "text": "media-archive",
+   "props": {
+    "fontSize": 13,
+    "fill": "#1D1D1F"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "bic_2_chip",
+   "x": 20,
+   "y": 343,
+   "width": 16,
+   "height": 16,
+   "props": {
+    "fill": "#0A84FF",
+    "cornerRadius": 4.16,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "bkt_2",
+   "x": 44,
+   "y": 341,
+   "text": "website-cdn",
+   "props": {
+    "fontSize": 13,
+    "fill": "#1D1D1F"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "add_btn",
+   "x": 10,
+   "y": 766,
+   "width": 240,
+   "height": 36,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 8
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "add_lbl",
+   "x": 0,
+   "y": 776,
+   "text": "+  Add Connection",
+   "props": {
+    "fontSize": 13,
+    "fill": "#0A84FF",
+    "fontStyle": "Medium",
+    "textAlign": "center"
+   },
+   "width": 240
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "hdr_ic_chip",
+   "x": 284,
+   "y": 28,
+   "width": 46,
+   "height": 46,
+   "props": {
+    "fill": "#FF9500",
+    "cornerRadius": 11.96,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "hdr_t",
+   "x": 346,
+   "y": 26,
+   "text": "Personal S3",
+   "props": {
+    "fontSize": 34,
+    "fill": "#1D1D1F",
+    "fontStyle": "Bold"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "hdr_s",
+   "x": 346,
+   "y": 72,
+   "text": "AWS S3",
+   "props": {
+    "fontSize": 13,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "pill0",
+   "x": 294,
+   "y": 126,
+   "text": "s3.us-east-1.amazonaws.com",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73"
+   },
+   "width": 150
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "pill0_bg",
+   "x": 284,
+   "y": 120,
+   "width": 150,
+   "height": 28,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 14,
+    "opacity": 0.7
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "pill1",
+   "x": 452,
+   "y": 126,
+   "text": "us-east-1",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73"
+   },
+   "width": 150
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "pill1_bg",
+   "x": 442,
+   "y": 120,
+   "width": 150,
+   "height": 28,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 14,
+    "opacity": 0.7
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "pill2",
+   "x": 610,
+   "y": 126,
+   "text": "Virtual-hosted",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73"
+   },
+   "width": 150
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "pill2_bg",
+   "x": 600,
+   "y": 120,
+   "width": 150,
+   "height": 28,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 14,
+    "opacity": 0.7
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "pill3",
+   "x": 768,
+   "y": 126,
+   "text": "ACLs editable",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73"
+   },
+   "width": 150
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "pill3_bg",
+   "x": 758,
+   "y": 120,
+   "width": 150,
+   "height": 28,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 14,
+    "opacity": 0.7
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card0",
+   "x": 284,
+   "y": 170,
+   "width": 288,
+   "height": 112,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 12,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card0_bar",
+   "x": 284,
+   "y": 170,
+   "width": 288,
+   "height": 4,
+   "props": {
+    "fill": "#FF9500",
+    "cornerRadius": 2,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card0_ic_chip",
+   "x": 300,
+   "y": 188,
+   "width": 26,
+   "height": 26,
+   "props": {
+    "fill": "#FF9500",
+    "cornerRadius": 6.76,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card0_t",
+   "x": 300,
+   "y": 228,
+   "text": "website-cdn",
+   "props": {
+    "fontSize": 17,
+    "fill": "#1D1D1F",
+    "fontStyle": "Semibold"
+   },
+   "width": 256
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card0_c",
+   "x": 300,
+   "y": 252,
+   "text": "Created 12 Mar 2026",
+   "props": {
+    "fontSize": 12,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card1",
+   "x": 584,
+   "y": 170,
+   "width": 288,
+   "height": 112,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 12,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card1_bar",
+   "x": 584,
+   "y": 170,
+   "width": 288,
+   "height": 4,
+   "props": {
+    "fill": "#5E5CE6",
+    "cornerRadius": 2,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card1_ic_chip",
+   "x": 600,
+   "y": 188,
+   "width": 26,
+   "height": 26,
+   "props": {
+    "fill": "#5E5CE6",
+    "cornerRadius": 6.76,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card1_t",
+   "x": 600,
+   "y": 228,
+   "text": "media-archive",
+   "props": {
+    "fontSize": 17,
+    "fill": "#1D1D1F",
+    "fontStyle": "Semibold"
+   },
+   "width": 256
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card1_c",
+   "x": 600,
+   "y": 252,
+   "text": "Created 2 Feb 2026",
+   "props": {
+    "fontSize": 12,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card2",
+   "x": 884,
+   "y": 170,
+   "width": 288,
+   "height": 112,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 12,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card2_bar",
+   "x": 884,
+   "y": 170,
+   "width": 288,
+   "height": 4,
+   "props": {
+    "fill": "#34C759",
+    "cornerRadius": 2,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card2_ic_chip",
+   "x": 900,
+   "y": 188,
+   "width": 26,
+   "height": 26,
+   "props": {
+    "fill": "#34C759",
+    "cornerRadius": 6.76,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card2_t",
+   "x": 900,
+   "y": 228,
+   "text": "backup-assets",
+   "props": {
+    "fontSize": 17,
+    "fill": "#1D1D1F",
+    "fontStyle": "Semibold"
+   },
+   "width": 256
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card2_c",
+   "x": 900,
+   "y": 252,
+   "text": "Created 9 Jan 2026",
+   "props": {
+    "fontSize": 12,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card3",
+   "x": 284,
+   "y": 298,
+   "width": 288,
+   "height": 112,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 12,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card3_bar",
+   "x": 284,
+   "y": 298,
+   "width": 288,
+   "height": 4,
+   "props": {
+    "fill": "#30B0C7",
+    "cornerRadius": 2,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card3_ic_chip",
+   "x": 300,
+   "y": 316,
+   "width": 26,
+   "height": 26,
+   "props": {
+    "fill": "#30B0C7",
+    "cornerRadius": 6.76,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card3_t",
+   "x": 300,
+   "y": 356,
+   "text": "analytics-raw",
+   "props": {
+    "fontSize": 17,
+    "fill": "#1D1D1F",
+    "fontStyle": "Semibold"
+   },
+   "width": 256
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f1"
+   },
+   "name": "card3_c",
+   "x": 300,
+   "y": 380,
+   "text": "Created 28 Nov 2025",
+   "props": {
+    "fontSize": 12,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "frame.create",
+  "params": {
+   "width": 1240,
+   "height": 820,
+   "x": 1300,
+   "y": 0,
+   "name": "02 Object Browser",
+   "props": {
+    "fill": "#F5F5F7"
+   }
+  },
+  "as": "f2"
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "sidebar",
+   "x": 0,
+   "y": 0,
+   "width": 260,
+   "height": 820,
+   "props": {
+    "fill": "#EEEFF1"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "sidebar_edge",
+   "x": 260,
+   "y": 0,
+   "width": 1,
+   "height": 820,
+   "props": {
+    "fill": "#E4E4E8"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "nav_title",
+   "x": 18,
+   "y": 18,
+   "text": "S3Sil",
+   "props": {
+    "fontSize": 20,
+    "fill": "#1D1D1F",
+    "fontStyle": "Bold"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "sec_conn",
+   "x": 18,
+   "y": 60,
+   "text": "CONNECTIONS",
+   "props": {
+    "fontSize": 11,
+    "fill": "#A1A1A6",
+    "fontStyle": "Semibold",
+    "letterSpacing": 0.8
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "row_sel_0",
+   "x": 8,
+   "y": 82,
+   "width": 244,
+   "height": 34,
+   "props": {
+    "fill": "#D8D8DC",
+    "cornerRadius": 8,
+    "cornerSmoothing": 0.8
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "ic_0_chip",
+   "x": 20,
+   "y": 90,
+   "width": 20,
+   "height": 20,
+   "props": {
+    "fill": "#FF9500",
+    "cornerRadius": 5.2,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "nm_0",
+   "x": 50,
+   "y": 87,
+   "text": "AWS S3",
+   "props": {
+    "fontSize": 14,
+    "fill": "#1D1D1F",
+    "fontStyle": "Medium"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "sub_0",
+   "x": 50,
+   "y": 105,
+   "text": "cloud.fill",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "ic_1_chip",
+   "x": 20,
+   "y": 132,
+   "width": 20,
+   "height": 20,
+   "props": {
+    "fill": "#5E5CE6",
+    "cornerRadius": 5.2,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "nm_1",
+   "x": 50,
+   "y": 129,
+   "text": "Cloudflare R2",
+   "props": {
+    "fontSize": 14,
+    "fill": "#1D1D1F",
+    "fontStyle": "Medium"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "sub_1",
+   "x": 50,
+   "y": 147,
+   "text": "cloud.bolt.fill",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "ic_2_chip",
+   "x": 20,
+   "y": 174,
+   "width": 20,
+   "height": 20,
+   "props": {
+    "fill": "#FF3B30",
+    "cornerRadius": 5.2,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "nm_2",
+   "x": 50,
+   "y": 171,
+   "text": "Hitachi HCP",
+   "props": {
+    "fontSize": 14,
+    "fill": "#1D1D1F",
+    "fontStyle": "Medium"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "sub_2",
+   "x": 50,
+   "y": 189,
+   "text": "building.2.fill",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "ic_3_chip",
+   "x": 20,
+   "y": 216,
+   "width": 20,
+   "height": 20,
+   "props": {
+    "fill": "#FF375F",
+    "cornerRadius": 5.2,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "nm_3",
+   "x": 50,
+   "y": 213,
+   "text": "MinIO",
+   "props": {
+    "fontSize": 14,
+    "fill": "#1D1D1F",
+    "fontStyle": "Medium"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "sub_3",
+   "x": 50,
+   "y": 231,
+   "text": "externaldrive.connected.to.line.below",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "sec_bkt",
+   "x": 18,
+   "y": 254,
+   "text": "BUCKETS",
+   "props": {
+    "fontSize": 11,
+    "fill": "#A1A1A6",
+    "fontStyle": "Semibold",
+    "letterSpacing": 0.8
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "bic_0_chip",
+   "x": 20,
+   "y": 283,
+   "width": 16,
+   "height": 16,
+   "props": {
+    "fill": "#0A84FF",
+    "cornerRadius": 4.16,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "bkt_0",
+   "x": 44,
+   "y": 281,
+   "text": "backup-assets",
+   "props": {
+    "fontSize": 13,
+    "fill": "#1D1D1F"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "bic_1_chip",
+   "x": 20,
+   "y": 313,
+   "width": 16,
+   "height": 16,
+   "props": {
+    "fill": "#0A84FF",
+    "cornerRadius": 4.16,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "bkt_1",
+   "x": 44,
+   "y": 311,
+   "text": "media-archive",
+   "props": {
+    "fontSize": 13,
+    "fill": "#1D1D1F"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "bic_2_chip",
+   "x": 20,
+   "y": 343,
+   "width": 16,
+   "height": 16,
+   "props": {
+    "fill": "#0A84FF",
+    "cornerRadius": 4.16,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "bkt_2",
+   "x": 44,
+   "y": 341,
+   "text": "website-cdn",
+   "props": {
+    "fontSize": 13,
+    "fill": "#1D1D1F"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "add_btn",
+   "x": 10,
+   "y": 766,
+   "width": 240,
+   "height": 36,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 8
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "add_lbl",
+   "x": 0,
+   "y": 776,
+   "text": "+  Add Connection",
+   "props": {
+    "fontSize": 13,
+    "fill": "#0A84FF",
+    "fontStyle": "Medium",
+    "textAlign": "center"
+   },
+   "width": 240
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "b_ic_chip",
+   "x": 284,
+   "y": 24,
+   "width": 18,
+   "height": 18,
+   "props": {
+    "fill": "#FF9500",
+    "cornerRadius": 4.68,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "b_name",
+   "x": 310,
+   "y": 20,
+   "text": "website-cdn",
+   "props": {
+    "fontSize": 18,
+    "fill": "#1D1D1F",
+    "fontStyle": "Semibold"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "b_crumb",
+   "x": 284,
+   "y": 50,
+   "text": "website-cdn  /  assets  /  images",
+   "props": {
+    "fontSize": 12,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "b_hdrbar",
+   "x": 284,
+   "y": 74,
+   "width": 940,
+   "height": 1,
+   "props": {
+    "fill": "#E4E4E8"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "b_tool",
+   "x": 284,
+   "y": 84,
+   "text": "Upload   Download   New Folder   Delete   Refresh",
+   "props": {
+    "fontSize": 12,
+    "fill": "#A1A1A6"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "colhdr",
+   "x": 284,
+   "y": 108,
+   "width": 940,
+   "height": 26,
+   "props": {
+    "fill": "#EAEAEE"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "ch_name",
+   "x": 296,
+   "y": 114,
+   "text": "Name",
+   "props": {
+    "fontSize": 11,
+    "fill": "#A1A1A6",
+    "fontStyle": "Semibold",
+    "letterSpacing": 0.6
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "ch_size",
+   "x": 760,
+   "y": 114,
+   "text": "Size",
+   "props": {
+    "fontSize": 11,
+    "fill": "#A1A1A6",
+    "fontStyle": "Semibold",
+    "letterSpacing": 0.6
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "ch_mod",
+   "x": 880,
+   "y": 114,
+   "text": "Modified",
+   "props": {
+    "fontSize": 11,
+    "fill": "#A1A1A6",
+    "fontStyle": "Semibold",
+    "letterSpacing": 0.6
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "ch_cls",
+   "x": 1040,
+   "y": 114,
+   "text": "Storage Class",
+   "props": {
+    "fontSize": 11,
+    "fill": "#A1A1A6",
+    "fontStyle": "Semibold",
+    "letterSpacing": 0.6
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r0_sel",
+   "x": 284,
+   "y": 134,
+   "width": 940,
+   "height": 28,
+   "props": {
+    "fill": "#DCE9FB"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r0_ic_chip",
+   "x": 294,
+   "y": 140,
+   "width": 16,
+   "height": 16,
+   "props": {
+    "fill": "#0A84FF",
+    "cornerRadius": 4.16,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r0_n",
+   "x": 318,
+   "y": 139,
+   "text": "images/",
+   "props": {
+    "fontSize": 13,
+    "fill": "#1D1D1F"
+   },
+   "width": 360
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r0_s",
+   "x": 760,
+   "y": 139,
+   "text": "\u2014",
+   "props": {
+    "fontSize": 13,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r0_m",
+   "x": 880,
+   "y": 139,
+   "text": "\u2014",
+   "props": {
+    "fontSize": 13,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r0_c",
+   "x": 1040,
+   "y": 139,
+   "text": "\u2014",
+   "props": {
+    "fontSize": 13,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r0_line",
+   "x": 284,
+   "y": 162,
+   "width": 940,
+   "height": 1,
+   "props": {
+    "fill": "#EEEEF0"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r1_ic_chip",
+   "x": 294,
+   "y": 168,
+   "width": 16,
+   "height": 16,
+   "props": {
+    "fill": "#0A84FF",
+    "cornerRadius": 4.16,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r1_n",
+   "x": 318,
+   "y": 167,
+   "text": "assets/",
+   "props": {
+    "fontSize": 13,
+    "fill": "#1D1D1F"
+   },
+   "width": 360
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r1_s",
+   "x": 760,
+   "y": 167,
+   "text": "\u2014",
+   "props": {
+    "fontSize": 13,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r1_m",
+   "x": 880,
+   "y": 167,
+   "text": "\u2014",
+   "props": {
+    "fontSize": 13,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r1_c",
+   "x": 1040,
+   "y": 167,
+   "text": "\u2014",
+   "props": {
+    "fontSize": 13,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r1_line",
+   "x": 284,
+   "y": 190,
+   "width": 940,
+   "height": 1,
+   "props": {
+    "fill": "#EEEEF0"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r2_ic_chip",
+   "x": 294,
+   "y": 196,
+   "width": 16,
+   "height": 16,
+   "props": {
+    "fill": "#8E8E93",
+    "cornerRadius": 4.16,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r2_n",
+   "x": 318,
+   "y": 195,
+   "text": "logo.svg",
+   "props": {
+    "fontSize": 13,
+    "fill": "#1D1D1F"
+   },
+   "width": 360
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r2_s",
+   "x": 760,
+   "y": 195,
+   "text": "42 KB",
+   "props": {
+    "fontSize": 13,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r2_m",
+   "x": 880,
+   "y": 195,
+   "text": "2 Feb 2026",
+   "props": {
+    "fontSize": 13,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r2_c",
+   "x": 1040,
+   "y": 195,
+   "text": "STANDARD",
+   "props": {
+    "fontSize": 13,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r2_line",
+   "x": 284,
+   "y": 218,
+   "width": 940,
+   "height": 1,
+   "props": {
+    "fill": "#EEEEF0"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r3_ic_chip",
+   "x": 294,
+   "y": 224,
+   "width": 16,
+   "height": 16,
+   "props": {
+    "fill": "#8E8E93",
+    "cornerRadius": 4.16,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r3_n",
+   "x": 318,
+   "y": 223,
+   "text": "hero.jpg",
+   "props": {
+    "fontSize": 13,
+    "fill": "#1D1D1F"
+   },
+   "width": 360
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r3_s",
+   "x": 760,
+   "y": 223,
+   "text": "1.4 MB",
+   "props": {
+    "fontSize": 13,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r3_m",
+   "x": 880,
+   "y": 223,
+   "text": "1 Feb 2026",
+   "props": {
+    "fontSize": 13,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r3_c",
+   "x": 1040,
+   "y": 223,
+   "text": "STANDARD",
+   "props": {
+    "fontSize": 13,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r3_line",
+   "x": 284,
+   "y": 246,
+   "width": 940,
+   "height": 1,
+   "props": {
+    "fill": "#EEEEF0"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r4_ic_chip",
+   "x": 294,
+   "y": 252,
+   "width": 16,
+   "height": 16,
+   "props": {
+    "fill": "#8E8E93",
+    "cornerRadius": 4.16,
+    "cornerSmoothing": 0.9
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r4_n",
+   "x": 318,
+   "y": 251,
+   "text": "index.html",
+   "props": {
+    "fontSize": 13,
+    "fill": "#1D1D1F"
+   },
+   "width": 360
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r4_s",
+   "x": 760,
+   "y": 251,
+   "text": "18 KB",
+   "props": {
+    "fontSize": 13,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r4_m",
+   "x": 880,
+   "y": 251,
+   "text": "31 Jan 2026",
+   "props": {
+    "fontSize": 13,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r4_c",
+   "x": 1040,
+   "y": 251,
+   "text": "STANDARD",
+   "props": {
+    "fontSize": 13,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "r4_line",
+   "x": 284,
+   "y": 274,
+   "width": 940,
+   "height": 1,
+   "props": {
+    "fill": "#EEEEF0"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "status",
+   "x": 260,
+   "y": 794,
+   "width": 980,
+   "height": 26,
+   "props": {
+    "fill": "#F7F7F9"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "status_top",
+   "x": 260,
+   "y": 794,
+   "width": 980,
+   "height": 1,
+   "props": {
+    "fill": "#E4E4E8"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "st_count",
+   "x": 280,
+   "y": 800,
+   "text": "5 items  \u00b7  3 folders  \u00b7  2 objects",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "st_path",
+   "x": 620,
+   "y": 800,
+   "text": "/assets/images",
+   "props": {
+    "fontSize": 11,
+    "fill": "#A1A1A6"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "insp",
+   "x": 940,
+   "y": 74,
+   "width": 300,
+   "height": 720,
+   "props": {
+    "fill": "#FBFBFC"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "insp_edge",
+   "x": 940,
+   "y": 74,
+   "width": 1,
+   "height": 720,
+   "props": {
+    "fill": "#E4E4E8"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "insp_t",
+   "x": 958,
+   "y": 92,
+   "text": "hero.jpg",
+   "props": {
+    "fontSize": 14,
+    "fill": "#1D1D1F",
+    "fontStyle": "Semibold"
+   },
+   "width": 264
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "insp_s",
+   "x": 958,
+   "y": 110,
+   "text": "1.4 MB",
+   "props": {
+    "fontSize": 12,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "in_l0",
+   "x": 958,
+   "y": 140,
+   "text": "Key",
+   "props": {
+    "fontSize": 10,
+    "fill": "#A1A1A6",
+    "fontStyle": "Semibold",
+    "letterSpacing": 0.5
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "in_v0",
+   "x": 958,
+   "y": 153,
+   "text": "images/hero.jpg",
+   "props": {
+    "fontSize": 11,
+    "fill": "#1D1D1F"
+   },
+   "width": 264
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "in_l1",
+   "x": 958,
+   "y": 170,
+   "text": "Size",
+   "props": {
+    "fontSize": 10,
+    "fill": "#A1A1A6",
+    "fontStyle": "Semibold",
+    "letterSpacing": 0.5
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "in_v1",
+   "x": 958,
+   "y": 183,
+   "text": "1.4 MB (1449822 bytes)",
+   "props": {
+    "fontSize": 11,
+    "fill": "#1D1D1F"
+   },
+   "width": 264
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "in_l2",
+   "x": 958,
+   "y": 200,
+   "text": "Modified",
+   "props": {
+    "fontSize": 10,
+    "fill": "#A1A1A6",
+    "fontStyle": "Semibold",
+    "letterSpacing": 0.5
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "in_v2",
+   "x": 958,
+   "y": 213,
+   "text": "1 Feb 2026, 09:14",
+   "props": {
+    "fontSize": 11,
+    "fill": "#1D1D1F"
+   },
+   "width": 264
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "in_l3",
+   "x": 958,
+   "y": 230,
+   "text": "ETag",
+   "props": {
+    "fontSize": 10,
+    "fill": "#A1A1A6",
+    "fontStyle": "Semibold",
+    "letterSpacing": 0.5
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "in_v3",
+   "x": 958,
+   "y": 243,
+   "text": "d41d8\u20267ec76e",
+   "props": {
+    "fontSize": 11,
+    "fill": "#1D1D1F"
+   },
+   "width": 264
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "in_l4",
+   "x": 958,
+   "y": 260,
+   "text": "Storage Class",
+   "props": {
+    "fontSize": 10,
+    "fill": "#A1A1A6",
+    "fontStyle": "Semibold",
+    "letterSpacing": 0.5
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "in_v4",
+   "x": 958,
+   "y": 273,
+   "text": "STANDARD",
+   "props": {
+    "fontSize": 11,
+    "fill": "#1D1D1F"
+   },
+   "width": 264
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "in_l5",
+   "x": 958,
+   "y": 290,
+   "text": "Bucket",
+   "props": {
+    "fontSize": 10,
+    "fill": "#A1A1A6",
+    "fontStyle": "Semibold",
+    "letterSpacing": 0.5
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f2"
+   },
+   "name": "in_v5",
+   "x": 958,
+   "y": 303,
+   "text": "website-cdn",
+   "props": {
+    "fontSize": 11,
+    "fill": "#1D1D1F"
+   },
+   "width": 264
+  }
+ },
+ {
+  "command": "frame.create",
+  "params": {
+   "width": 620,
+   "height": 560,
+   "x": 2600,
+   "y": 0,
+   "name": "03 Appearance Settings",
+   "props": {
+    "fill": "#F5F5F7"
+   }
+  },
+  "as": "f3"
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "set_t",
+   "x": 24,
+   "y": 20,
+   "text": "Appearance",
+   "props": {
+    "fontSize": 18,
+    "fill": "#1D1D1F",
+    "fontStyle": "Bold"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "set_s",
+   "x": 24,
+   "y": 44,
+   "text": "Choose the accent color used across S3Sil.",
+   "props": {
+    "fontSize": 12,
+    "fill": "#6E6E73"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw0_ring",
+   "x": 24,
+   "y": 72,
+   "width": 44,
+   "height": 44,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#0A84FF",
+    "strokeWeight": 2,
+    "strokeAlign": "inside",
+    "cornerRadius": 22
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw0",
+   "x": 31,
+   "y": 79,
+   "width": 30,
+   "height": 30,
+   "props": {
+    "fill": "#0A84FF",
+    "cornerRadius": 15
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw0_l",
+   "x": 46,
+   "y": 120,
+   "text": "System",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73",
+    "textAlign": "center"
+   },
+   "width": 44
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw1_ring",
+   "x": 88,
+   "y": 72,
+   "width": 44,
+   "height": 44,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#0A84FF",
+    "strokeWeight": 2,
+    "strokeAlign": "inside",
+    "cornerRadius": 22
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw1",
+   "x": 95,
+   "y": 79,
+   "width": 30,
+   "height": 30,
+   "props": {
+    "fill": "#0A84FF",
+    "cornerRadius": 15
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw1_l",
+   "x": 110,
+   "y": 120,
+   "text": "Blue",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73",
+    "textAlign": "center"
+   },
+   "width": 44
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw2_ring",
+   "x": 152,
+   "y": 72,
+   "width": 44,
+   "height": 44,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 22
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw2",
+   "x": 159,
+   "y": 79,
+   "width": 30,
+   "height": 30,
+   "props": {
+    "fill": "#5E5CE6",
+    "cornerRadius": 15
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw2_l",
+   "x": 174,
+   "y": 120,
+   "text": "Indigo",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73",
+    "textAlign": "center"
+   },
+   "width": 44
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw3_ring",
+   "x": 216,
+   "y": 72,
+   "width": 44,
+   "height": 44,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 22
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw3",
+   "x": 223,
+   "y": 79,
+   "width": 30,
+   "height": 30,
+   "props": {
+    "fill": "#BF5AF2",
+    "cornerRadius": 15
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw3_l",
+   "x": 238,
+   "y": 120,
+   "text": "Purple",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73",
+    "textAlign": "center"
+   },
+   "width": 44
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw4_ring",
+   "x": 280,
+   "y": 72,
+   "width": 44,
+   "height": 44,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 22
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw4",
+   "x": 287,
+   "y": 79,
+   "width": 30,
+   "height": 30,
+   "props": {
+    "fill": "#FF375F",
+    "cornerRadius": 15
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw4_l",
+   "x": 302,
+   "y": 120,
+   "text": "Pink",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73",
+    "textAlign": "center"
+   },
+   "width": 44
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw5_ring",
+   "x": 344,
+   "y": 72,
+   "width": 44,
+   "height": 44,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 22
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw5",
+   "x": 351,
+   "y": 79,
+   "width": 30,
+   "height": 30,
+   "props": {
+    "fill": "#FF3B30",
+    "cornerRadius": 15
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw5_l",
+   "x": 366,
+   "y": 120,
+   "text": "Red",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73",
+    "textAlign": "center"
+   },
+   "width": 44
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw6_ring",
+   "x": 408,
+   "y": 72,
+   "width": 44,
+   "height": 44,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 22
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw6",
+   "x": 415,
+   "y": 79,
+   "width": 30,
+   "height": 30,
+   "props": {
+    "fill": "#FF9500",
+    "cornerRadius": 15
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw6_l",
+   "x": 430,
+   "y": 120,
+   "text": "Orange",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73",
+    "textAlign": "center"
+   },
+   "width": 44
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw7_ring",
+   "x": 24,
+   "y": 144,
+   "width": 44,
+   "height": 44,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 22
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw7",
+   "x": 31,
+   "y": 151,
+   "width": 30,
+   "height": 30,
+   "props": {
+    "fill": "#FFCC00",
+    "cornerRadius": 15
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw7_l",
+   "x": 46,
+   "y": 192,
+   "text": "Yellow",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73",
+    "textAlign": "center"
+   },
+   "width": 44
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw8_ring",
+   "x": 88,
+   "y": 144,
+   "width": 44,
+   "height": 44,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 22
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw8",
+   "x": 95,
+   "y": 151,
+   "width": 30,
+   "height": 30,
+   "props": {
+    "fill": "#34C759",
+    "cornerRadius": 15
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw8_l",
+   "x": 110,
+   "y": 192,
+   "text": "Green",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73",
+    "textAlign": "center"
+   },
+   "width": 44
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw9_ring",
+   "x": 152,
+   "y": 144,
+   "width": 44,
+   "height": 44,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 22
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw9",
+   "x": 159,
+   "y": 151,
+   "width": 30,
+   "height": 30,
+   "props": {
+    "fill": "#00C7BE",
+    "cornerRadius": 15
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw9_l",
+   "x": 174,
+   "y": 192,
+   "text": "Mint",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73",
+    "textAlign": "center"
+   },
+   "width": 44
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw10_ring",
+   "x": 216,
+   "y": 144,
+   "width": 44,
+   "height": 44,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 22
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw10",
+   "x": 223,
+   "y": 151,
+   "width": 30,
+   "height": 30,
+   "props": {
+    "fill": "#30B0C7",
+    "cornerRadius": 15
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw10_l",
+   "x": 238,
+   "y": 192,
+   "text": "Teal",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73",
+    "textAlign": "center"
+   },
+   "width": 44
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw11_ring",
+   "x": 280,
+   "y": 144,
+   "width": 44,
+   "height": 44,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 22
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw11",
+   "x": 287,
+   "y": 151,
+   "width": 30,
+   "height": 30,
+   "props": {
+    "fill": "#32ADE6",
+    "cornerRadius": 15
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw11_l",
+   "x": 302,
+   "y": 192,
+   "text": "Cyan",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73",
+    "textAlign": "center"
+   },
+   "width": 44
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw12_ring",
+   "x": 344,
+   "y": 144,
+   "width": 44,
+   "height": 44,
+   "props": {
+    "fill": "#FFFFFF",
+    "stroke": "#E4E4E8",
+    "strokeWeight": 1,
+    "strokeAlign": "inside",
+    "cornerRadius": 22
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw12",
+   "x": 351,
+   "y": 151,
+   "width": 30,
+   "height": 30,
+   "props": {
+    "fill": "#8E8E93",
+    "cornerRadius": 15
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "sw12_l",
+   "x": 366,
+   "y": 192,
+   "text": "Graphite",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73",
+    "textAlign": "center"
+   },
+   "width": 44
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "tgl_bg",
+   "x": 24,
+   "y": 224,
+   "width": 560,
+   "height": 1,
+   "props": {
+    "fill": "#E4E4E8"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "tgl_t",
+   "x": 24,
+   "y": 240,
+   "text": "Colorful providers",
+   "props": {
+    "fontSize": 13,
+    "fill": "#1D1D1F",
+    "fontStyle": "Semibold"
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "text",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "tgl_d",
+   "x": 24,
+   "y": 258,
+   "text": "Give each provider its own accent color in the sidebar and bucket cards.",
+   "props": {
+    "fontSize": 11,
+    "fill": "#6E6E73"
+   },
+   "width": 380
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "tgl_track",
+   "x": 540,
+   "y": 234,
+   "width": 40,
+   "height": 24,
+   "props": {
+    "fill": "#0A84FF",
+    "cornerRadius": 12
+   }
+  }
+ },
+ {
+  "command": "node.create",
+  "params": {
+   "type": "rectangle",
+   "parent": {
+    "$ref": "f3"
+   },
+   "name": "tgl_knob",
+   "x": 556,
+   "y": 236,
+   "width": 20,
+   "height": 20,
+   "props": {
+    "fill": "#FFFFFF",
+    "cornerRadius": 10
+   }
+  }
+ }
+]

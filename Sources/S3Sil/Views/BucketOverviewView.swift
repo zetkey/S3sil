@@ -27,13 +27,7 @@ struct BucketOverviewView: View {
             .padding(24)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .background(
-            LinearGradient(
-                colors: [providerTint.opacity(0.08), Color(nsColor: .windowBackgroundColor)],
-                startPoint: .topLeading,
-                endPoint: .center
-            )
-        )
+        .background(Color(nsColor: .windowBackgroundColor))
         .navigationTitle(profile.name)
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
@@ -63,10 +57,6 @@ struct BucketOverviewView: View {
         }
     }
 
-    private var providerTint: Color {
-        profile.provider.tint
-    }
-
     private var header: some View {
         HStack(alignment: .center, spacing: 14) {
             ProviderBadge(provider: profile.provider, size: 46)
@@ -88,14 +78,14 @@ struct BucketOverviewView: View {
 
     private var metadata: some View {
         HStack(spacing: 8) {
-            metadataPill(icon: "link", text: EndpointResolver.displayEndpoint(for: profile))
-            metadataPill(icon: "globe", text: profile.region.isEmpty ? "auto" : profile.region)
-            metadataPill(
+            MetadataPill(icon: "link", text: EndpointResolver.displayEndpoint(for: profile))
+            MetadataPill(icon: "globe", text: profile.region.isEmpty ? "auto" : profile.region)
+            MetadataPill(
                 icon: "arrow.left.arrow.right",
                 text: resolvedAddressing
             )
             if let aclSummary = profile.provider.aclSummary {
-                metadataPill(icon: "lock.shield", text: aclSummary)
+                MetadataPill(icon: "lock.shield", text: aclSummary)
             }
         }
         .lineLimit(1)
@@ -104,16 +94,6 @@ struct BucketOverviewView: View {
     private var resolvedAddressing: String {
         (try? EndpointResolver.resolve(profile: profile)).map(\.addressingDescription)
             ?? (profile.pathStyle ? "Path-style" : "Virtual-hosted")
-    }
-
-    private func metadataPill(icon: String, text: String) -> some View {
-        Label(text, systemImage: icon)
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .background(.regularMaterial, in: Capsule())
-            .overlay(Capsule().strokeBorder(.separator.opacity(0.5)))
     }
 
     @ViewBuilder
@@ -190,7 +170,8 @@ private struct BucketCard: View {
                 HStack {
                     Image(systemName: "shippingbox.fill")
                         .font(.title3)
-                        .foregroundStyle(profile.provider.tint)
+                        .symbolRenderingMode(.hierarchical)
+                        .foregroundStyle(app.providerColor(profile.provider))
                     Spacer()
                     Image(systemName: "chevron.right")
                         .font(.caption.weight(.semibold))
@@ -210,9 +191,12 @@ private struct BucketCard: View {
             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .strokeBorder(hovering ? profile.provider.tint.opacity(0.55) : Color(nsColor: .separatorColor).opacity(0.5))
+                    .strokeBorder(
+                        hovering ? app.providerColor(profile.provider).opacity(0.6) : Color.primary.opacity(0.08)
+                    )
             )
-            .shadow(color: .black.opacity(hovering ? 0.12 : 0.04), radius: hovering ? 10 : 3, y: 3)
+            // Grounded lift, within the 6 pt shadow budget the design system allows.
+            .shadow(color: .black.opacity(0.14), radius: 6, y: 2)
             .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
         .buttonStyle(.plain)
@@ -235,6 +219,6 @@ private struct BucketCard: View {
             .disabled(app.bucketOperationStatus != nil)
         }
         .onHover { hovering = $0 }
-        .animation(.easeOut(duration: 0.15), value: hovering)
+        .animation(.easeInOut(duration: 0.15), value: hovering)
     }
 }

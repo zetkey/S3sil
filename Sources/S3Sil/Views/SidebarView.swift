@@ -6,136 +6,138 @@ struct SidebarView: View {
 
     var body: some View {
         @Bindable var app = app
-        List(selection: Binding(
-            get: { app.selection },
-            set: { app.select($0) }
-        )) {
-            Section("Connections") {
-                if app.profiles.isEmpty {
-                    Text("No connections yet")
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                }
-                ForEach(app.profiles) { profile in
-                    connectionRow(profile)
-                        .tag(SidebarSelection.profile(profile.id))
-                        .contextMenu {
-                            Button("Edit…") { app.beginEdit(profile) }
-                            Button("Test Connection") { app.testConnection(profile) }
-                            if profile.provider.isS3 {
-                                Button("Create Bucket…") { app.beginCreateBucket(profile) }
-                                    .disabled(app.bucketOperationStatus != nil)
-                            }
-                            Divider()
-                            Button("Delete…", role: .destructive) {
-                                app.requestDeleteConnection(profile)
-                            }
-                        }
-                }
-            }
-
-            if let profile = app.selectedProfile, profile.provider.isS3 {
-                Section("Buckets") {
-                    let buckets = app.bucketsByProfile[profile.id] ?? []
-                    if app.loadingBuckets.contains(profile.id), buckets.isEmpty {
-                        HStack(spacing: 8) {
-                            ProgressView().controlSize(.small)
-                            Text("Loading buckets…")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    } else if let error = app.bucketErrors[profile.id] {
-                        VStack(alignment: .leading, spacing: 5) {
-                            Label("Couldn’t load buckets", systemImage: "exclamationmark.triangle.fill")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(.red)
-                            Text(error)
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(4)
-                            Button("Retry") { app.refreshBuckets(for: profile.id) }
-                                .controlSize(.small)
-                        }
-                        .padding(.vertical, 2)
-                    } else if buckets.isEmpty {
-                        Text("No buckets")
+        VStack(spacing: 0) {
+            List(selection: Binding(
+                get: { app.selection },
+                set: { app.select($0) }
+            )) {
+                Section("Connections") {
+                    if app.profiles.isEmpty {
+                        Text("No connections yet")
                             .font(.callout)
                             .foregroundStyle(.secondary)
-                    } else {
-                        ForEach(buckets) { bucket in
-                            Label {
-                                Text(bucket.name)
-                                    .font(.system(.body, design: .monospaced))
-                                    .lineLimit(1)
-                                    .truncationMode(.middle)
-                            } icon: {
-                                Image(systemName: "shippingbox.fill")
-                                    .foregroundStyle(.secondary)
-                            }
-                            .tag(SidebarSelection.bucket(profile.id, bucket.name))
+                    }
+                    ForEach(app.profiles) { profile in
+                        connectionRow(profile)
+                            .tag(SidebarSelection.profile(profile.id))
                             .contextMenu {
-                                Button("Open") {
-                                    app.select(.bucket(profile.id, bucket.name))
-                                }
-                                Button("Copy Bucket Name") {
-                                    FilePanels.copy(bucket.name)
-                                    app.showToast("Bucket name copied")
-                                }
-                                if profile.provider.showsBucketACLInfo {
-                                    Divider()
-                                    Button("Access Control…") {
-                                        app.beginBucketACL(bucket.name, profile: profile)
-                                    }
+                                Button("Edit…") { app.beginEdit(profile) }
+                                Button("Test Connection") { app.testConnection(profile) }
+                                if profile.provider.isS3 {
+                                    Button("Create Bucket…") { app.beginCreateBucket(profile) }
+                                        .disabled(app.bucketOperationStatus != nil)
                                 }
                                 Divider()
-                                Button("Delete Bucket…", role: .destructive) {
-                                    app.requestDeleteBucket(bucket.name, profile: profile)
+                                Button("Delete…", role: .destructive) {
+                                    app.requestDeleteConnection(profile)
                                 }
-                                .disabled(app.bucketOperationStatus != nil)
+                            }
+                    }
+                }
+
+                if let profile = app.selectedProfile, profile.provider.isS3 {
+                    Section("Buckets") {
+                        let buckets = app.bucketsByProfile[profile.id] ?? []
+                        if app.loadingBuckets.contains(profile.id), buckets.isEmpty {
+                            HStack(spacing: 8) {
+                                ProgressView().controlSize(.small)
+                                Text("Loading buckets…")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        } else if let error = app.bucketErrors[profile.id] {
+                            VStack(alignment: .leading, spacing: 5) {
+                                Label("Couldn’t load buckets", systemImage: "exclamationmark.triangle.fill")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(.red)
+                                Text(error)
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(4)
+                                Button("Retry") { app.refreshBuckets(for: profile.id) }
+                                    .controlSize(.small)
+                            }
+                            .padding(.vertical, 2)
+                        } else if buckets.isEmpty {
+                            Text("No buckets")
+                                .font(.callout)
+                                .foregroundStyle(.secondary)
+                        } else {
+                            ForEach(buckets) { bucket in
+                                Label {
+                                    Text(bucket.name)
+                                        .font(.system(.body, design: .monospaced))
+                                        .lineLimit(1)
+                                        .truncationMode(.middle)
+                                } icon: {
+                                    Image(systemName: "shippingbox.fill")
+                                        .foregroundStyle(.secondary)
+                                }
+                                .tag(SidebarSelection.bucket(profile.id, bucket.name))
+                                .contextMenu {
+                                    Button("Open") {
+                                        app.select(.bucket(profile.id, bucket.name))
+                                    }
+                                    Button("Copy Bucket Name") {
+                                        FilePanels.copy(bucket.name)
+                                        app.showToast("Bucket name copied")
+                                    }
+                                    if profile.provider.showsBucketACLInfo {
+                                        Divider()
+                                        Button("Access Control…") {
+                                            app.beginBucketACL(bucket.name, profile: profile)
+                                        }
+                                    }
+                                    Divider()
+                                    Button("Delete Bucket…", role: .destructive) {
+                                        app.requestDeleteBucket(bucket.name, profile: profile)
+                                    }
+                                    .disabled(app.bucketOperationStatus != nil)
+                                }
                             }
                         }
-                    }
 
-                    HStack(spacing: 12) {
-                        Button {
-                            app.beginCreateBucket(profile)
-                        } label: {
-                            Label("Create Bucket", systemImage: "plus")
-                                .font(.caption)
-                        }
-                        .buttonStyle(.borderless)
-                        .disabled(app.bucketOperationStatus != nil)
-
-                        Spacer()
-
-                        if !app.loadingBuckets.contains(profile.id) {
+                        HStack(spacing: 12) {
                             Button {
-                                app.refreshBuckets(for: profile.id)
+                                app.beginCreateBucket(profile)
                             } label: {
-                                Label("Refresh Buckets", systemImage: "arrow.clockwise")
+                                Label("Create Bucket", systemImage: "plus")
                                     .font(.caption)
                             }
                             .buttonStyle(.borderless)
-                            .foregroundStyle(.secondary)
+                            .disabled(app.bucketOperationStatus != nil)
+
+                            Spacer()
+
+                            if !app.loadingBuckets.contains(profile.id) {
+                                Button {
+                                    app.refreshBuckets(for: profile.id)
+                                } label: {
+                                    Label("Refresh Buckets", systemImage: "arrow.clockwise")
+                                        .font(.caption)
+                                }
+                                .buttonStyle(.borderless)
+                                .foregroundStyle(.secondary)
+                            }
                         }
                     }
                 }
             }
-        }
-        .listStyle(.sidebar)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            VStack(spacing: 0) {
-                Divider()
+            .listStyle(.sidebar)
+            Divider()
+            HStack {
+                // Natural width, leading-aligned: a full-width button shrinks
+                // and clips its centred label while the sidebar animates.
                 Button {
                     app.beginNewConnection()
                 } label: {
                     Label("Add Connection", systemImage: "plus")
-                        .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
                 .controlSize(.large)
-                .padding(10)
+                Spacer(minLength: 0)
             }
+            .padding(10)
             .background(.bar)
         }
         .navigationTitle("S3Sil")

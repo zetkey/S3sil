@@ -191,12 +191,6 @@ struct ConnectionEditorView: View {
                     protocolSection
                     connectionSection
                     credentialsSection
-                    if let saveError {
-                        Label(saveError, systemImage: "exclamationmark.triangle.fill")
-                            .font(.caption)
-                            .foregroundStyle(.red)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
                 }
                 .padding(20)
             }
@@ -238,7 +232,7 @@ struct ConnectionEditorView: View {
             .font(.system(size: 19, weight: .semibold))
             .foregroundStyle(.white)
             .frame(width: 40, height: 40)
-            .background(protocolGroup.tint.gradient, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .background(protocolGroup.tint, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             .help(protocolGroup.displayName)
     }
 
@@ -289,10 +283,10 @@ struct ConnectionEditorView: View {
                         .padding(6)
                         .background(
                             provider == kind ? kind.tint.opacity(0.14) : Color.clear,
-                            in: RoundedRectangle(cornerRadius: 9)
+                            in: RoundedRectangle(cornerRadius: 10)
                         )
                         .overlay(
-                            RoundedRectangle(cornerRadius: 9)
+                            RoundedRectangle(cornerRadius: 10)
                                 .strokeBorder(
                                     provider == kind ? kind.tint.opacity(0.8) : Color.secondary.opacity(0.2),
                                     lineWidth: provider == kind ? 1.5 : 1
@@ -354,7 +348,7 @@ struct ConnectionEditorView: View {
         )
         Text(endpointCaption)
             .font(.caption2)
-            .foregroundStyle(.tertiary)
+            .foregroundStyle(.secondary)
 
         HStack(alignment: .bottom, spacing: 12) {
             LabeledField(
@@ -379,7 +373,7 @@ struct ConnectionEditorView: View {
         }
         Text(addressingCaption)
             .font(.caption2)
-            .foregroundStyle(.tertiary)
+            .foregroundStyle(.secondary)
     }
 
     // --- WebDAV connection fields ---
@@ -395,7 +389,7 @@ struct ConnectionEditorView: View {
         )
         Text("Full WebDAV server URL, e.g. https://webdav.example.com/remote.php/dav/.")
             .font(.caption2)
-            .foregroundStyle(.tertiary)
+            .foregroundStyle(.secondary)
 
         LabeledField(
             title: "Base Path",
@@ -406,7 +400,7 @@ struct ConnectionEditorView: View {
         )
         Text("Optional — a subfolder shown as the root in the browser.")
             .font(.caption2)
-            .foregroundStyle(.tertiary)
+            .foregroundStyle(.secondary)
     }
 
     // --- FTP connection fields ---
@@ -449,7 +443,7 @@ struct ConnectionEditorView: View {
         )
         Text("Optional — subfolder of the FTP login directory shown as the browser root. Leave empty to start at the login directory.")
             .font(.caption2)
-            .foregroundStyle(.tertiary)
+            .foregroundStyle(.secondary)
     }
 
     // --- SFTP connection fields ---
@@ -483,7 +477,7 @@ struct ConnectionEditorView: View {
         )
         Text("Optional — subfolder of your SSH home directory shown as the browser root. Leave empty to start at your home directory.")
             .font(.caption2)
-            .foregroundStyle(.tertiary)
+            .foregroundStyle(.secondary)
 
         HStack(alignment: .bottom) {
             VStack(alignment: .leading, spacing: 4) {
@@ -492,7 +486,7 @@ struct ConnectionEditorView: View {
                     .foregroundStyle(.secondary)
                 Text(privateKeyPath ?? "None selected")
                     .font(.system(.caption, design: .monospaced))
-                    .foregroundStyle(privateKeyPath == nil ? .tertiary : .primary)
+                    .foregroundStyle(privateKeyPath == nil ? .secondary : .primary)
                     .lineLimit(1)
                     .truncationMode(.middle)
             }
@@ -544,34 +538,45 @@ struct ConnectionEditorView: View {
                 )
             }
 
-            Text("Secrets are saved as a generic-password item per connection in the Keychain.")
+            Text("Secrets are saved as one generic-password item in the Keychain, shared by every connection.")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.secondary)
         }
     }
 
     // MARK: - Footer
 
     private var footer: some View {
-        HStack(spacing: 10) {
-            Button {
-                test()
-            } label: {
-                Label("Test Connection", systemImage: "bolt.horizontal")
+        VStack(spacing: 8) {
+            if let saveError {
+                Label(saveError, systemImage: "exclamationmark.triangle.fill")
+                    .font(.caption)
+                    .foregroundStyle(.red)
+                    .lineLimit(2)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .help(saveError)
             }
-            .disabled(isTesting)
 
-            testStatus
+            HStack(spacing: 10) {
+                Button {
+                    test()
+                } label: {
+                    Label("Test Connection", systemImage: "bolt.horizontal")
+                }
+                .disabled(isTesting)
 
-            Spacer()
+                testStatus
 
-            Button("Cancel") { dismiss() }
-                .keyboardShortcut(.cancelAction)
-            Button(isEditing ? "Save" : "Add Connection") {
-                save()
+                Spacer()
+
+                Button("Cancel") { dismiss() }
+                    .keyboardShortcut(.cancelAction)
+                Button(isEditing ? "Save" : "Add Connection") {
+                    save()
+                }
+                .keyboardShortcut(.defaultAction)
+                .buttonStyle(.borderedProminent)
             }
-            .keyboardShortcut(.defaultAction)
-            .buttonStyle(.borderedProminent)
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
@@ -584,7 +589,7 @@ struct ConnectionEditorView: View {
         case .idle:
             Text("Not tested")
                 .font(.caption)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.secondary)
         case .testing:
             HStack(spacing: 6) {
                 ProgressView().controlSize(.small)
@@ -599,10 +604,15 @@ struct ConnectionEditorView: View {
                 .lineLimit(1)
                 .help(message)
         case .failure(let message):
-            Label("Failed", systemImage: "xmark.octagon.fill")
-                .font(.caption)
-                .foregroundStyle(.red)
-                .help(message)
+            Label(
+                message.split(separator: "\n").first.map(String.init) ?? message,
+                systemImage: "xmark.octagon.fill"
+            )
+            .font(.caption)
+            .foregroundStyle(.red)
+            .lineLimit(1)
+            .truncationMode(.tail)
+            .help(message)
         }
     }
 
@@ -831,10 +841,25 @@ struct ConnectionEditorView: View {
 
     // MARK: - Save / Test
 
+    /// Names the section that owns the first missing value, so the message stays
+    /// useful when that field sits below the fold.
+    private static func summary(for errors: [String: String]) -> String {
+        let sections: [(name: String, keys: [String])] = [
+            ("Connection", ["name", "endpoint", "account", "host", "region"]),
+            ("Credentials", ["access", "secret"]),
+        ]
+        for section in sections {
+            if let key = section.keys.first(where: { errors[$0] != nil }) {
+                return "Check \(section.name) — \(errors[key] ?? "Required")."
+            }
+        }
+        return "Check the highlighted fields."
+    }
+
     private func save() {
         let validation = validate()
         errors = validation
-        saveError = nil
+        saveError = validation.isEmpty ? nil : Self.summary(for: validation)
         guard validation.isEmpty else { return }
         do {
             try onSave(draftProfile(), draftCredentials())

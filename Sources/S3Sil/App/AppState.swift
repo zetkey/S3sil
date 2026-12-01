@@ -1,4 +1,5 @@
 import AppKit
+import SwiftUI
 import Observation
 import S3SilKit
 
@@ -30,6 +31,8 @@ enum ConnectionEditorTarget: Identifiable {
 @Observable
 final class AppState {
     private let store: ConnectionStore
+    private static let accentTintKey = "S3Sil.accentTint"
+    private static let colorfulProvidersKey = "S3Sil.colorfulProviders"
 
     var profiles: [ConnectionProfile] = []
     var selection: SidebarSelection?
@@ -52,15 +55,27 @@ final class AppState {
     var uploadRequest = 0
     var deleteRequest = 0
     var newFolderRequest = 0
+    /// Files waiting for the user to confirm replacing an existing object.
+    var pendingUploadOverwrite: [URL]?
+    var pendingOverwriteMessage = ""
 
     var transfers = TransferManager()
     var didStart = false
+
+    // MARK: - Appearance (user-defined color schema)
+    /// User accent ("schema warna"); `system` follows the macOS accent in System Settings.
+    var accentTint: AccentTint = .system
+    /// When true, providers keep their own color instead of collapsing to the accent.
+    var colorfulProviders = true
 
     private var browserTask: Task<Void, Never>?
     private var toastTask: Task<Void, Never>?
 
     private var credentialCache: [UUID: S3Credentials] = [:]
     private var credentialsLoaded = false
+    /// One client (and therefore one URLSession pair) per profile. Invalidated
+    /// when the profile or its credentials are edited or deleted.
+    private var clientCache: [UUID: S3Client] = [:]
 
     init(store: ConnectionStore = .defaultStore()) {
         self.store = store
@@ -76,6 +91,8 @@ final class AppState {
         if let first = profiles.first {
             selection = .profile(first.id)
         }
+        accentTint = AccentTint(rawValue: UserDefaults.standard.string(forKey: Self.accentTintKey) ?? "") ?? .system
+        colorfulProviders = UserDefaults.standard.object(forKey: Self.colorfulProvidersKey) as? Bool ?? true
         transfers.onUploadCompleted = { [weak self] item in
             self?.handleUploadCompleted(item)
         }
@@ -93,6 +110,27 @@ final class AppState {
 
     private static func profileNameOrder(_ lhs: ConnectionProfile, _ rhs: ConnectionProfile) -> Bool {
         lhs.name.localizedStandardCompare(rhs.name) == .orderedAscending
+    }
+
+    // MARK: - Appearance
+
+    /// Concrete accent Color; falls back to the system accent for `.system`.
+    var resolvedAccent: Color {
+        accentTint.color ?? .accentColor
+    }
+
+    func providerColor(_ provider: ProviderKind) -> Color {
+        colorfulProviders ? provider.tint : resolvedAccent
+    }
+
+    func setAccentTint(_ tint: AccentTint) {
+        accentTint = tint
+        UserDefaults.standard.set(tint.rawValue, forKey: Self.accentTintKey)
+    }
+
+    func setColorfulProviders(_ enabled: Bool) {
+        colorfulProviders = enabled
+        UserDefaults.standard.set(enabled, forKey: Self.colorfulProvidersKey)
     }
 
     // MARK: - Selection
@@ -301,7 +339,10 @@ final class AppState {
         guard !credentials.accessKeyID.isEmpty, !credentials.secretAccessKey.isEmpty else {
             throw S3Error.validation("The credentials for “\(profile.name)” are incomplete. Edit the connection.")
         }
-        return try S3Client(profile: profile, credentials: credentials)
+        if let cached = clientCache[profile.id] { return cached }
+        let client = try S3Client(profile: profile, credentials: credentials)
+        clientCache[profile.id] = client
+        return client
     }
 
     /// Legacy name; kept for callers that only need S3 operations.
@@ -374,6 +415,7 @@ final class AppState {
             throw error
         }
         credentialCache[profile.id] = credentials
+        clientCache[profile.id] = nil
 
         profiles = updated
         editingTarget = nil
@@ -395,13 +437,6 @@ final class AppState {
     func deletePendingConnection() {
         guard let profile = connectionPendingDelete else { return }
         connectionPendingDelete = nil
-        do {
-            try KeychainStore.delete(profileID: profile.id)
-        } catch {
-            present(error)
-            return
-        }
-        credentialCache.removeValue(forKey: profile.id)
 
         var updated = profiles
         updated.removeAll { $0.id == profile.id }
@@ -411,6 +446,15 @@ final class AppState {
             present(error)
             return
         }
+        // The profile is gone from disk now; a failed Keychain cleanup leaves an
+        // orphaned secret, which is harmless, instead of a profile with no secret.
+        do {
+            try KeychainStore.delete(profileID: profile.id)
+        } catch {
+            present(error)
+        }
+        credentialCache.removeValue(forKey: profile.id)
+        clientCache[profile.id] = nil
 
         profiles = updated
         bucketsByProfile[profile.id] = nil
@@ -490,6 +534,38 @@ final class AppState {
         guard let browser else { return }
         let files = urls.filter(FilePanels.isRegularFile)
         guard !files.isEmpty else { return }
+        let existing = Set(browser.objects.map(\.key))
+        let conflicts = files.filter {
+            existing.contains(browser.prefix + $0.lastPathComponent)
+        }
+        if conflicts.isEmpty, !browser.hasMore {
+            enqueueUploads(files)
+            return
+        }
+        pendingUploadOverwrite = files
+        let names = conflicts.map(\.lastPathComponent).joined(separator: ", ")
+        if conflicts.isEmpty {
+            pendingOverwriteMessage = "This folder lists more items than are loaded, so a file with the same name may already exist and would be replaced."
+        } else if browser.hasMore {
+            pendingOverwriteMessage = "Uploading replaces: \(names). The folder lists more items than are loaded; others may also match."
+        } else {
+            pendingOverwriteMessage = "Uploading replaces: \(names)."
+        }
+    }
+
+    func confirmUploadOverwrite() {
+        let files = pendingUploadOverwrite ?? []
+        cancelUploadOverwrite()
+        enqueueUploads(files)
+    }
+
+    func cancelUploadOverwrite() {
+        pendingUploadOverwrite = nil
+        pendingOverwriteMessage = ""
+    }
+
+    private func enqueueUploads(_ files: [URL]) {
+        guard let browser, !files.isEmpty else { return }
         for file in files {
             transfers.enqueueUpload(
                 fileURL: file,

@@ -212,7 +212,7 @@ struct BucketACLSheet: View {
                 if let uri = grant.uri {
                     Text(uri)
                         .font(.system(.caption2, design: .monospaced))
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(.secondary)
                         .lineLimit(1)
                         .truncationMode(.middle)
                 }

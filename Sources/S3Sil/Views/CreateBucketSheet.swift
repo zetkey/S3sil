@@ -48,14 +48,14 @@ struct CreateBucketSheet: View {
             }
 
             HStack(spacing: 8) {
-                metadataPill(icon: "cloud", text: profile.provider.displayName)
-                metadataPill(icon: "globe", text: profile.region.isEmpty ? "auto" : profile.region)
+                MetadataPill(icon: "cloud", text: profile.provider.displayName, compact: true)
+                MetadataPill(icon: "globe", text: profile.region.isEmpty ? "auto" : profile.region, compact: true)
             }
             .lineLimit(1)
 
             Text(EndpointResolver.displayEndpoint(for: profile))
                 .font(.system(.caption2, design: .monospaced))
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.secondary)
                 .lineLimit(1)
                 .truncationMode(.middle)
 
@@ -95,16 +95,6 @@ struct CreateBucketSheet: View {
         .padding(20)
         .frame(width: 460)
         .onAppear { nameFocused = true }
-    }
-
-    private func metadataPill(icon: String, text: String) -> some View {
-        Label(text, systemImage: icon)
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .padding(.horizontal, 9)
-            .padding(.vertical, 5)
-            .background(.regularMaterial, in: Capsule())
-            .overlay(Capsule().strokeBorder(.separator.opacity(0.5)))
     }
 
     private func create() {

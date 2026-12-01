@@ -1,0 +1,586 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T03:55:06Z",
+  "title": "Design System: S3Sil",
+  "extensions": {
+    "colorMeta": {
+      "accent-blue": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "light-dark(#007AFF, #0A84FF)",
+        "tonalRamp": [
+          "#002247",
+          "#003F85",
+          "#005DC2",
+          "#007AFF",
+          "#3897FF",
+          "#6BB2FF",
+          "#9ECCFF",
+          "#D1E7FF"
+        ]
+      },
+      "accent-indigo": {
+        "role": "primary",
+        "displayName": "Deep Indigo",
+        "canonical": "light-dark(#5856D6, #5E5CE6)",
+        "tonalRamp": [
+          "#19183C",
+          "#2E2D6F",
+          "#4341A3",
+          "#5856D6",
+          "#7D7BDF",
+          "#9E9DE7",
+          "#C0BFEF",
+          "#E1E1F8"
+        ]
+      },
+      "accent-purple": {
+        "role": "primary",
+        "displayName": "Archive Violet",
+        "canonical": "light-dark(#AF52DE, #BF5AF2)",
+        "tonalRamp": [
+          "#19183C",
+          "#2E2D6F",
+          "#4341A3",
+          "#5856D6",
+          "#7D7BDF",
+          "#9E9DE7",
+          "#C0BFEF",
+          "#E1E1F8"
+        ]
+      },
+      "accent-pink": {
+        "role": "primary",
+        "displayName": "Rose Ledger",
+        "canonical": "light-dark(#FF2D55, #FF375F)",
+        "tonalRamp": [
+          "#470D18",
+          "#85172C",
+          "#C22241",
+          "#FF2D55",
+          "#FF5B7A",
+          "#FF859C",
+          "#FFAFBE",
+          "#FFD9E0"
+        ]
+      },
+      "accent-red": {
+        "role": "primary",
+        "displayName": "Brick",
+        "canonical": "light-dark(#FF3B30, #FF453A)",
+        "tonalRamp": [
+          "#47110D",
+          "#851F19",
+          "#C22D24",
+          "#FF3B30",
+          "#FF665E",
+          "#FF8D87",
+          "#FFB5B0",
+          "#FFDCDA"
+        ]
+      },
+      "accent-orange": {
+        "role": "primary",
+        "displayName": "Amber",
+        "canonical": "light-dark(#FF9500, #FF9F0A)",
+        "tonalRamp": [
+          "#472A00",
+          "#854D00",
+          "#C27100",
+          "#FF9500",
+          "#FFAC38",
+          "#FFC26B",
+          "#FFD79E",
+          "#FFECD1"
+        ]
+      },
+      "accent-yellow": {
+        "role": "primary",
+        "displayName": "Folder Yellow",
+        "canonical": "light-dark(#FFCC00, #FFD60A)",
+        "tonalRamp": [
+          "#473900",
+          "#856A00",
+          "#C29B00",
+          "#FFCC00",
+          "#FFD738",
+          "#FFE16B",
+          "#FFEC9E",
+          "#FFF6D1"
+        ]
+      },
+      "accent-green": {
+        "role": "primary",
+        "displayName": "Fern",
+        "canonical": "light-dark(#28CD41, #32D74B)",
+        "tonalRamp": [
+          "#0B3912",
+          "#156B22",
+          "#1E9C31",
+          "#28CD41",
+          "#57D86B",
+          "#82E291",
+          "#ADECB7",
+          "#D8F6DD"
+        ]
+      },
+      "accent-mint": {
+        "role": "primary",
+        "displayName": "Mint Tab",
+        "canonical": "light-dark(#00C7BE, #66D4CF)",
+        "tonalRamp": [
+          "#0D3138",
+          "#195C67",
+          "#248697",
+          "#30B0C7",
+          "#5EC1D3",
+          "#87D1DF",
+          "#B0E1EA",
+          "#DAF1F5"
+        ]
+      },
+      "accent-teal": {
+        "role": "primary",
+        "displayName": "Lagoon",
+        "canonical": "light-dark(#30B0C7, #40CBE0)",
+        "tonalRamp": [
+          "#0D3138",
+          "#195C67",
+          "#248697",
+          "#30B0C7",
+          "#5EC1D3",
+          "#87D1DF",
+          "#B0E1EA",
+          "#DAF1F5"
+        ]
+      },
+      "accent-cyan": {
+        "role": "primary",
+        "displayName": "Ice",
+        "canonical": "light-dark(#32ADE6, #64D2FF)",
+        "tonalRamp": [
+          "#0D3138",
+          "#195C67",
+          "#248697",
+          "#30B0C7",
+          "#5EC1D3",
+          "#87D1DF",
+          "#B0E1EA",
+          "#DAF1F5"
+        ]
+      },
+      "accent-gray": {
+        "role": "primary",
+        "displayName": "Graphite",
+        "canonical": "light-dark(#8E8E93, #98989D)",
+        "tonalRamp": [
+          "#282829",
+          "#4A4A4C",
+          "#6C6C70",
+          "#8E8E93",
+          "#A7A7AB",
+          "#BDBDC0",
+          "#D4D4D6",
+          "#EBEBEC"
+        ]
+      },
+      "provider-aws": {
+        "role": "secondary",
+        "displayName": "AWS Ember",
+        "canonical": "light-dark(#FF9500, #FF9F0A)",
+        "tonalRamp": [
+          "#472A00",
+          "#854D00",
+          "#C27100",
+          "#FF9500",
+          "#FFAC38",
+          "#FFC26B",
+          "#FFD79E",
+          "#FFECD1"
+        ]
+      },
+      "provider-r2": {
+        "role": "secondary",
+        "displayName": "R2 Indigo",
+        "canonical": "light-dark(#5856D6, #5E5CE6)",
+        "tonalRamp": [
+          "#19183C",
+          "#2E2D6F",
+          "#4341A3",
+          "#5856D6",
+          "#7D7BDF",
+          "#9E9DE7",
+          "#C0BFEF",
+          "#E1E1F8"
+        ]
+      },
+      "provider-hitachi": {
+        "role": "secondary",
+        "displayName": "Hitachi Brick",
+        "canonical": "light-dark(#FF3B30, #FF453A)",
+        "tonalRamp": [
+          "#47110D",
+          "#851F19",
+          "#C22D24",
+          "#FF3B30",
+          "#FF665E",
+          "#FF8D87",
+          "#FFB5B0",
+          "#FFDCDA"
+        ]
+      },
+      "provider-minio": {
+        "role": "secondary",
+        "displayName": "MinIO Rose",
+        "canonical": "light-dark(#FF2D55, #FF375F)",
+        "tonalRamp": [
+          "#470D18",
+          "#85172C",
+          "#C22241",
+          "#FF2D55",
+          "#FF5B7A",
+          "#FF859C",
+          "#FFAFBE",
+          "#FFD9E0"
+        ]
+      },
+      "provider-generic": {
+        "role": "secondary",
+        "displayName": "Custom Lagoon",
+        "canonical": "light-dark(#30B0C7, #40CBE0)",
+        "tonalRamp": [
+          "#0D3138",
+          "#195C67",
+          "#248697",
+          "#30B0C7",
+          "#5EC1D3",
+          "#87D1DF",
+          "#B0E1EA",
+          "#DAF1F5"
+        ]
+      },
+      "provider-webdav": {
+        "role": "secondary",
+        "displayName": "WebDAV Ocean",
+        "canonical": "light-dark(#007AFF, #0A84FF)",
+        "tonalRamp": [
+          "#002247",
+          "#003F85",
+          "#005DC2",
+          "#007AFF",
+          "#3897FF",
+          "#6BB2FF",
+          "#9ECCFF",
+          "#D1E7FF"
+        ]
+      },
+      "provider-ftp": {
+        "role": "secondary",
+        "displayName": "FTP Amber",
+        "canonical": "light-dark(#FFCC00, #FFD60A)",
+        "tonalRamp": [
+          "#473900",
+          "#856A00",
+          "#C29B00",
+          "#FFCC00",
+          "#FFD738",
+          "#FFE16B",
+          "#FFEC9E",
+          "#FFF6D1"
+        ]
+      },
+      "provider-sftp": {
+        "role": "secondary",
+        "displayName": "SFTP Fern",
+        "canonical": "light-dark(#28CD41, #32D74B)",
+        "tonalRamp": [
+          "#0B3912",
+          "#156B22",
+          "#1E9C31",
+          "#28CD41",
+          "#57D86B",
+          "#82E291",
+          "#ADECB7",
+          "#D8F6DD"
+        ]
+      },
+      "state-danger": {
+        "role": "tertiary",
+        "displayName": "Danger",
+        "canonical": "light-dark(#FF3B30, #FF453A)",
+        "tonalRamp": [
+          "#47110D",
+          "#851F19",
+          "#C22D24",
+          "#FF3B30",
+          "#FF665E",
+          "#FF8D87",
+          "#FFB5B0",
+          "#FFDCDA"
+        ]
+      },
+      "state-warning": {
+        "role": "tertiary",
+        "displayName": "Warning",
+        "canonical": "light-dark(#FF9500, #FF9F0A)",
+        "tonalRamp": [
+          "#472A00",
+          "#854D00",
+          "#C27100",
+          "#FF9500",
+          "#FFAC38",
+          "#FFC26B",
+          "#FFD79E",
+          "#FFECD1"
+        ]
+      },
+      "state-success": {
+        "role": "tertiary",
+        "displayName": "Success",
+        "canonical": "light-dark(#28CD41, #32D74B)",
+        "tonalRamp": [
+          "#0B3912",
+          "#156B22",
+          "#1E9C31",
+          "#28CD41",
+          "#57D86B",
+          "#82E291",
+          "#ADECB7",
+          "#D8F6DD"
+        ]
+      },
+      "surface-window": {
+        "role": "neutral",
+        "displayName": "Window Graphite",
+        "canonical": "light-dark(#ECECEC, #1E1E1E)"
+      },
+      "surface-field": {
+        "role": "neutral",
+        "displayName": "Field Paper",
+        "canonical": "light-dark(rgba(255,255,255,0.70), rgba(28,28,30,0.70))"
+      },
+      "text-label": {
+        "role": "neutral",
+        "displayName": "Label Ink",
+        "canonical": "light-dark(rgba(0,0,0,0.85), rgba(255,255,255,0.85))"
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "light-dark(rgba(0,0,0,0.50), rgba(255,255,255,0.55))"
+      },
+      "border-hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "light-dark(rgba(0,0,0,0.10), rgba(255,255,255,0.10))"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Profile title and empty-state headlines."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Container names, bucket card names, sheet identities."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headers, error cards, sidebar error labels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Row names, form values, paragraphs."
+      },
+      "callout": {
+        "displayName": "Callout",
+        "purpose": "Secondary descriptions and empty-state copy."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Metadata pills, endpoint summaries, status bar."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Bucket names, keys, endpoints, sizes; 11pt caption and 10pt caption2 variants."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-ground",
+        "value": "0 2px 6px rgba(0,0,0,0.14)",
+        "purpose": "Seats a bucket card on the grid surface; 6 pt ceiling, never a thick card shadow."
+      },
+      {
+        "name": "toast-lift",
+        "value": "0 4px 12px rgba(0,0,0,0.15)",
+        "purpose": "The transient capsule toast that floats above window content."
+      },
+      {
+        "name": "panel-lift",
+        "value": "0 6px 18px rgba(0,0,0,0.18)",
+        "purpose": "The transfer queue panel, which detaches from the working surface."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-ease",
+        "value": "cubic-bezier(0.42, 0, 0.58, 1) 150ms",
+        "purpose": "Hover, selection, and drop-target state changes."
+      },
+      {
+        "name": "panel-ease",
+        "value": "cubic-bezier(0.42, 0, 0.58, 1) 200ms",
+        "purpose": "Toast and transfer-panel show/hide; 250ms maximum."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "window-min",
+        "value": "940px"
+      },
+      {
+        "name": "window-default",
+        "value": "1240px"
+      },
+      {
+        "name": "sidebar",
+        "value": "230px–360px"
+      },
+      {
+        "name": "inspector",
+        "value": "280px–420px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Accent-filled action: create, retry, save.",
+      "html": "<button class=\"ds-btn-primary\">Create</button>",
+      "css": ".ds-btn-primary{background:#007AFF;color:#fff;border:none;border-radius:7px;padding:6px 14px;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,\"SF Pro Text\",system-ui;cursor:pointer;transition:background .15s ease}.ds-btn-primary:hover{background:#0071E3}.ds-btn-primary:active{background:#0068D6}.ds-btn-primary:focus-visible{outline:3px solid rgba(0,122,255,.35);outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refers_to": "button-secondary",
+      "description": "Bordered neutral action: edit, cancel, refresh.",
+      "html": "<button class=\"ds-btn-secondary\">Edit Connection</button>",
+      "css": ".ds-btn-secondary{background:rgba(255,255,255,.6);color:rgba(0,0,0,.85);border:1px solid rgba(0,0,0,.15);border-radius:7px;padding:6px 14px;font:400 13px/1.3 -apple-system,BlinkMacSystemFont,\"SF Pro Text\",system-ui;cursor:pointer;transition:background .15s ease,border-color .15s ease}.ds-btn-secondary:hover{background:rgba(255,255,255,.8);border-color:rgba(0,0,0,.22)}.ds-btn-secondary:focus-visible{outline:3px solid rgba(0,122,255,.35);outline-offset:2px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Labeled form input with hairline border and native focus ring.",
+      "html": "<label class=\"ds-field\"><span>Bucket name</span><input class=\"ds-input\" placeholder=\"my-bucket\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:4px;font:600 11px/1.3 -apple-system,BlinkMacSystemFont,\"SF Pro Text\",system-ui;color:rgba(0,0,0,.5)}.ds-input{background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.15);border-radius:7px;padding:7px 9px;font:400 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(0,0,0,.85);outline:none;transition:border-color .15s ease,box-shadow .15s ease}.ds-input:focus{border-color:#007AFF;box-shadow:0 0 0 3px rgba(0,122,255,.25)}.ds-input::placeholder{color:rgba(0,0,0,.35)}"
+    },
+    {
+      "name": "Metadata Pill",
+      "kind": "chip",
+      "refersTo": "pill-metadata",
+      "description": "Capsule label for endpoints, regions, addressing, and ACL posture.",
+      "html": "<span class=\"ds-pill\">Path-style</span>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.55);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(0,0,0,.1);border-radius:999px;padding:6px 10px;font:400 11px/1.3 -apple-system,BlinkMacSystemFont,\"SF Pro Text\",system-ui;color:rgba(0,0,0,.5)}"
+    },
+    {
+      "name": "Provider Badge",
+      "kind": "custom",
+      "refersTo": "badge-provider",
+      "description": "Tinted identity squircle for a storage backend.",
+      "html": "<span class=\"ds-badge\" style=\"background:#FF9500\"><svg viewBox=\"0 0 16 16\" width=\"11\" height=\"11\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\"><path d=\"M2.5 5.5 8 2.5l5.5 3v5L8 13.5 2.5 10.5z\"/><path d=\"M2.5 5.5 8 8.5l5.5-3M8 8.5v5\"/></svg></span>",
+      "css": ".ds-badge{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;color:#fff}"
+    },
+    {
+      "name": "Bucket Card",
+      "kind": "card",
+      "refersTo": "card-bucket",
+      "description": "Grid card for one bucket; identity glyph, monospaced name, creation date.",
+      "html": "<button class=\"ds-card\"><span class=\"ds-card-top\"><svg viewBox=\"0 0 16 16\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"#30B0C7\" stroke-width=\"1.6\"><path d=\"M2.5 5 8 2.5l5.5 2.5v6L8 13.5 2.5 11z\"/><path d=\"M2.5 5 8 7.5 13.5 5M8 7.5v6\"/></svg></span><strong>my-bucket</strong><small>Created 1 Dec 2026</small></button>",
+      "css": ".ds-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:rgba(255,255,255,.55);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:15px;min-width:220px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.14);transition:border-color .15s ease}.ds-card:hover{border-color:rgba(48,176,199,.6)}.ds-card strong{font:600 17px/1.25 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(0,0,0,.85)}.ds-card small{font:400 11px/1.3 -apple-system,BlinkMacSystemFont,\"SF Pro Text\",system-ui;color:rgba(0,0,0,.5)}.ds-card-top{display:flex;width:100%;justify-content:space-between}"
+    },
+    {
+      "name": "Transfer Panel",
+      "kind": "custom",
+      "description": "Floating aggregate progress panel with per-item rows and semantic status pills.",
+      "html": "<section class=\"ds-panel\"><header><strong>Transfers</strong><span class=\"ds-panel-sum\">1 active</span></header><div class=\"ds-row\"><span class=\"ds-row-key\">photos/IMG_0042.jpg</span><span class=\"ds-pill ds-pill-ok\">Uploading</span></div></section>",
+      "css": ".ds-panel{width:420px;background:rgba(255,255,255,.6);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(0,0,0,.08);border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:10px 14px;font:400 13px/1.4 -apple-system,BlinkMacSystemFont,\"SF Pro Text\",system-ui;color:rgba(0,0,0,.85)}.ds-panel header{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}.ds-panel-sum{font-size:11px;color:rgba(0,0,0,.5)}.ds-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(0,0,0,.08)}.ds-row-key{font:400 11px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(0,0,0,.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.ds-pill-ok{color:#28CD41;background:rgba(40,205,65,.12);border-color:transparent}"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "description": "Transient capsule confirmation that floats above the window.",
+      "html": "<div class=\"ds-toast\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"#28CD41\" stroke-width=\"2\"><path d=\"m3 8.5 3 3 7-7\"/></svg>Bucket “photos” created</div>",
+      "css": ".ds-toast{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.6);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(0,0,0,.10);border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.15);padding:9px 14px;font:500 12px/1.3 -apple-system,BlinkMacSystemFont,\"SF Pro Text\",system-ui;color:rgba(0,0,0,.85)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Filing Cabinet",
+    "overview": "S3Sil behaves like a well-kept filing cabinet that you never actually see. Structure does the work: labeled drawers for connections and buckets, a tabbed working surface for the current folder, a manifest in the status bar, and typed labels on everything that matters. No wood, no texture, no literal drawer fronts — the metaphor lives in hierarchy, naming, and the calm of knowing where a thing belongs. Every screen is a native macOS surface first.\n\nWarmth comes from material and restraint, not from decoration. Translucent panels, capsule pills, provider-tinted identity marks, and one quiet accent make the app feel kept rather than engineered, while the work stays dense and desk-scale. The app is an Operate surface: scanning speed, trust in destructive actions, and predictable placement beat expression on every screen.\n\nThe anti-reference is a skeuomorphic cabinet and a web admin dashboard in equal measure: no wood grain, no leather, no traffic-light status tiles, no gradients, no card wrapped around a scrollable table.",
+    "keyCharacteristics": [
+      "Native chrome and system controls; materials instead of decoration.",
+      "One accent for action and selection; provider tints for identity only.",
+      "Monospaced type wherever the content is data a user could copy.",
+      "Continuous rounded rectangles at 7 / 12 / 14, capsules for labels and chips.",
+      "Motion is a state change, not a performance: 0.15 s ease-in-out, never above 0.25 s."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "The accent is for action and selection only. If a surface is merely decorative, it stays neutral or material.",
+        "section": "colors"
+      },
+      {
+        "name": "The Identity-Not-State Rule",
+        "body": "Provider tints decorate an identifier and never signal success or failure. State is red, orange, or green, on the element that owns it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Semantic-Color Rule",
+        "body": "Text and surfaces resolve through .primary, .secondary, .tertiary, .separator, and .bar. Never hardcode a neutral hex.",
+        "section": "colors"
+      },
+      {
+        "name": "The Monospace-Is-Data Rule",
+        "body": "Anything a user might copy or compare character by character is monospaced. Labels and prose never are.",
+        "section": "typography"
+      },
+      {
+        "name": "The System-Style Rule",
+        "body": "Hierarchy steps through SwiftUI text styles. Arbitrary point sizes are reserved for symbol and badge geometry.",
+        "section": "typography"
+      },
+      {
+        "name": "The Material-Not-Ornament Rule",
+        "body": "Reach for a material, then a hairline border, before any shadow. A shadow answers 'this floats above the window', never 'this is a card'.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Grounded-Shadow Rule",
+        "body": "A card may rest with a soft grounding shadow up to 6 pt radius. Anything heavier belongs only to surfaces that float above the window. Nested cards are not allowed, and no shadow is ever decoration.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use the accent on selection, focus, primary buttons, and the drop target only.",
+      "Do put provider identity in the badge, the row glyph, or the card accent — one tint per provider, never two on the same row.",
+      "Do set data in a monospaced style and prose in the system text style.",
+      "Do raise a surface with regularMaterial plus a hairline border before considering a shadow.",
+      "Do keep motion at 0.15 s ease-in-out for state, 0.2–0.25 s for panel and toast transitions.",
+      "Do let system controls draw hover, focus, and selection; only custom surfaces get a custom hover.",
+      "Do use ContentUnavailableView for empty and error states, with one primary action."
+    ],
+    "donts": [
+      "Don't use wood, leather, paper texture, or literal filing-cabinet ornament.",
+      "Don't wrap a scrollable table or list inside a rounded card.",
+      "Don't use gradients as decoration, or a shadow on a surface that sits inside the window plane.",
+      "Don't use provider tints to signal success, failure, or progress.",
+      "Don't hardcode pure black, pure white, or a neutral hex where a semantic color exists.",
+      "Don't add a second hover highlight on top of a native one, or animate longer than 0.25 s.",
+      "Don't invent a status color outside the semantic red / orange / green set."
+    ]
+  }
+}

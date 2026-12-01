@@ -92,6 +92,23 @@ struct ContentView: View {
         } message: {
             Text("The connection and its Keychain credentials will be removed. Objects in the bucket are not affected.")
         }
+        .confirmationDialog(
+            "Replace Existing Files?",
+            isPresented: Binding(
+                get: { app.pendingUploadOverwrite != nil },
+                set: { if !$0 { app.cancelUploadOverwrite() } }
+            ),
+            titleVisibility: .visible
+        ) {
+            Button("Replace", role: .destructive) {
+                app.confirmUploadOverwrite()
+            }
+            Button("Cancel", role: .cancel) {
+                app.cancelUploadOverwrite()
+            }
+        } message: {
+            Text(app.pendingOverwriteMessage)
+        }
         .sheet(item: $app.editingTarget) { target in
             ConnectionEditorView(target: target) { profile, credentials in
                 try app.saveConnection(profile, credentials: credentials)
@@ -132,12 +149,6 @@ struct ContentView: View {
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
         }
-        .background(
-            LinearGradient(
-                colors: [Color.accentColor.opacity(0.08), Color(nsColor: .windowBackgroundColor)],
-                startPoint: .top,
-                endPoint: .center
-            )
-        )
+        .background(Color(nsColor: .windowBackgroundColor))
     }
 }
